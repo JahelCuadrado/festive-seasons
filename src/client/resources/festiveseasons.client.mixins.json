@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "package": "com.einsteinmods.festiveseasons.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ChestRendererMixin",
+    "FoliageColorReloadListenerMixin",
+    "GoatModelMixin",
+    "GrassColorReloadListenerMixin",
+    "HumanoidModelMixin",
+    "LightmapRenderStateExtractorMixin",
+    "LlamaDecorLayerMixin",
+    "LlamaRenderStateMixin",
+    "LlamaRendererMixin",
+    "SheepWoolLayerMixin",
+    "SkyRendererMixin",
+    "SnowGolemRendererMixin",
+    "SplashManagerMixin",
+    "TitleScreenMixin",
+    "VillagerModelMixin",
+    "VillagerProfessionLayerMixin",
+    "WanderingTraderRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "festiveseasons",
+  "version": "${version}",
+  "name": "Festive Seasons",
+  "description": "Dresses your vanilla world up for the holidays, starting with Christmas: snowy trees, whole trees wrapped in blinking lights, wreaths on every door, present chests, Santa hats and knitted sweaters, reindeer and real snowmen. No new blocks or items, client only.",
+  "authors": [
+    "Jahel Cuadrado"
+  ],
+  "contact": {
+    "homepage": "https://github.com/JahelCuadrado/festive-seasons",
+    "sources": "https://github.com/JahelCuadrado/festive-seasons",
+    "issues": "https://github.com/JahelCuadrado/festive-seasons/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/festiveseasons/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.einsteinmods.festiveseasons.client.FestiveSeasonsClient"
+    ],
+    "modmenu": [
+      "com.einsteinmods.festiveseasons.client.config.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "festiveseasons.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "modmenu": "*"
+  }
+}

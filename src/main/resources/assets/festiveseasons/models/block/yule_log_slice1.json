@@ -1,0 +1,44 @@
+{
+  "textures": {
+    "particle": "festiveseasons:block/yule_log_side",
+    "bottom": "festiveseasons:block/yule_log_bottom",
+    "top": "festiveseasons:block/yule_log_top",
+    "side": "festiveseasons:block/yule_log_side",
+    "end": "festiveseasons:block/yule_log_end"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        8,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#end"
+        },
+        "east": {
+          "texture": "#end"
+        }
+      }
+    }
+  ]
+}

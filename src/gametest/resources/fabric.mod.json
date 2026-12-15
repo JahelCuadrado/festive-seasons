@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "festiveseasons-gametest",
+  "version": "0.1.0",
+  "name": "Festive Seasons GameTests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.einsteinmods.festiveseasons.gametest.WholeTreeGameTest"
+    ],
+    "fabric-client-gametest": [
+      "com.einsteinmods.festiveseasons.gametest.ShowcaseClientGameTest"
+    ]
+  },
+  "depends": {
+    "festiveseasons": "*"
+  }
+}

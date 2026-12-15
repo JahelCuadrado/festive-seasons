@@ -1,0 +1,19 @@
+{
+  "ambient.sleigh_bells": {
+    "category": "ambient",
+    "subtitle": "subtitles.festiveseasons.ambient.sleigh_bells",
+    "sounds": [
+      "festiveseasons:ambient/sleigh_bells_1",
+      "festiveseasons:ambient/sleigh_bells_2",
+      "festiveseasons:ambient/sleigh_bells_3"
+    ]
+  },
+  "ambient.music_box": {
+    "category": "ambient",
+    "subtitle": "subtitles.festiveseasons.ambient.music_box",
+    "sounds": [
+      "festiveseasons:ambient/music_box_1",
+      "festiveseasons:ambient/music_box_2"
+    ]
+  }
+}

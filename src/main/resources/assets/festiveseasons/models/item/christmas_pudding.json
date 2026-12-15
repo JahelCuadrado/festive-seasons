@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "festiveseasons:item/christmas_pudding"
+  }
+}
