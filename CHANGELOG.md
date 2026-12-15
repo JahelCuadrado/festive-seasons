@@ -32,6 +32,8 @@
   yule logs.
 - Poppies look like red poinsettias, also in flower pots and in the iron golem's hand.
 - Soft northern lights in the night sky wherever it snows.
+- On about one night in three, Santa's sleigh and his reindeer fly across the moon, a glowing red
+  nose leading the way.
 - A Christmas title screen: festive splash texts and gently falling snow.
 - Once in a while a distant music box playing a carol, and (off by default) far-off sleigh bells.
 - Christmas look all year, or only from 1 December to 6 January.

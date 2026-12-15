@@ -19,7 +19,8 @@ symbol knitted on (a fish for the fisherman, a book for the librarian, a sword f
 weaponsmith...), zombies and skeletons put on Santa hats, and
 horses, donkeys and mules jingle along with a collar of little gold bells. Cookies become gingerbread
 men, pumpkin pies Christmas puddings, cakes chocolate yule logs and poppies red poinsettias. On
-snowy nights northern lights ripple across the sky, snow falls over the title screen with festive
+snowy nights northern lights ripple across the sky, on some nights Santa's sleigh and his reindeer
+fly across the moon, snow falls over the title screen with festive
 splash texts, and now and then you hear a far-off music box playing a carol.
 
 Fabric mod for Minecraft 26.3. Client only: works on any server, and the world itself never
@@ -31,7 +32,7 @@ Open them from Mod Menu, or bind a key to "Open Festive Seasons settings" in Con
 - **World:** snowy leaves (snowy white leaves by default, or a snow cap), decorated trees (and how many out of a hundred), tinsel, door
   wreaths, festive chests, wintry colours, frosted windows, snowy fences and roofs, fence and roof
   lights, warm light, Christmas food, poinsettias,
-  northern lights, Christmas menu.
+  northern lights, Santa in the sky, Christmas menu.
 - **Creatures:** scarves, Christmas snow golems, Santa hats, Santa and reindeer, Santa hats on
   monsters, Christmas sweaters, reindeer goats, horse bells.
 - **Sounds:** sleigh bells (off by default) and how often you hear them, music box (on the Ambient/Environment

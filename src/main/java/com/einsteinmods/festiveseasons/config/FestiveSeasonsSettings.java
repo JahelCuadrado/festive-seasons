@@ -37,6 +37,7 @@ import org.jspecify.annotations.Nullable;
  *     puddings and yule logs; default on
  * @param poinsettias poppies look like red poinsettias; default on
  * @param northernLights soft northern lights in the night sky of cold biomes; default on
+ * @param santaSleigh Santa's sleigh crossing the moon on some nights; default on
  * @param christmasMenu festive splash texts and falling snow on the title screen; default on
  * @param musicBox a far-off music box playing a carol now and then; default on
  * @param tinsel swags of shiny tinsel draped around decorated trees; default off (the lights alone
@@ -69,6 +70,7 @@ public record FestiveSeasonsSettings(
     @Nullable Boolean christmasFood,
     @Nullable Boolean poinsettias,
     @Nullable Boolean northernLights,
+    @Nullable Boolean santaSleigh,
     @Nullable Boolean christmasMenu,
     @Nullable Boolean musicBox,
     @Nullable Boolean tinsel,
@@ -92,6 +94,7 @@ public record FestiveSeasonsSettings(
           true,
           false,
           BellFrequency.NORMAL,
+          true,
           true,
           true,
           true,
@@ -209,6 +212,10 @@ public record FestiveSeasonsSettings(
 
   public boolean showsNorthernLights() {
     return northernLights == null || northernLights;
+  }
+
+  public boolean showsSantaSleigh() {
+    return santaSleigh == null || santaSleigh;
   }
 
   public boolean showsChristmasMenu() {

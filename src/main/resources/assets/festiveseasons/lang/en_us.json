@@ -54,6 +54,8 @@
   "config.festiveseasons.poinsettias.description": "Poppies look like red poinsettias: planted, in flower pots and in the iron golem's hand.",
   "config.festiveseasons.northern_lights": "Northern lights",
   "config.festiveseasons.northern_lights.description": "Soft green and violet lights ripple across the night sky wherever it snows.",
+  "config.festiveseasons.santa_sleigh": "Santa in the sky",
+  "config.festiveseasons.santa_sleigh.description": "On about one night in three, Santa's sleigh and his reindeer fly across the moon, a glowing red nose leading the way.",
   "config.festiveseasons.christmas_menu": "Christmas menu",
   "config.festiveseasons.christmas_menu.description": "Festive splash texts and gently falling snow on the title screen.",
   "config.festiveseasons.group.creatures": "Creatures",

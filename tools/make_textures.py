@@ -1460,6 +1460,124 @@ def poinsettia():
     return image
 
 
+# --- Santa's sleigh in the night sky -----------------------------------------------------------
+# A black silhouette crossing the moon: Santa and his sack in the sleigh, four reindeer in a
+# climbing line, the lead reindeer's nose glowing red. Frames stacked top to bottom only move the
+# legs (a three-step gallop, each reindeer one step apart); `SantaSleigh` picks a frame by UVs.
+
+SKY_SLEIGH_SILHOUETTE = (0, 0, 0, 255)  # vanilla's night sky is about (3, 3, 5)
+SKY_SLEIGH_NOSE = (255, 46, 40, 255)
+SKY_SLEIGH_NOSE_GLOW = (255, 70, 56, 120)
+SKY_SLEIGH_FRAME_WIDTH = 90
+SKY_SLEIGH_FRAME_HEIGHT = 20
+SKY_SLEIGH_LEG_FRAMES = 3
+SKY_SLEIGH_TOP = 2
+
+# Facing right: the sack behind, Santa (hat drooping back) holding the reins, the curled front.
+SKY_SLEIGH_BODY = [
+    "..............###.............",
+    ".............#..###...........",
+    "....#.#......#...###..........",
+    ".....#..........#####.........",
+    "....###.........######........",
+    "...#####........#####.........",
+    "..#######......#######........",
+    "..#######.....###########.....",
+    "#.#######.....#########.......",
+    "##########################...#",
+    ".#########################..#.",
+    ".##########################...",
+    "..########################....",
+    "...######################.....",
+    ".....#..............#.........",
+    ".....#..............#......#..",
+    "###########################...",
+]
+SKY_SLEIGH_HAND = (25, 7)
+
+# Facing right: antlers swept back, head and snout at the front.
+SKY_REINDEER_UPPER = [
+    ".....#.#......",
+    "....#.#.#.....",
+    ".....####.....",
+    ".......####...",
+    "........######",
+    "........####..",
+    ".......###....",
+    "##.######.....",
+    ".#########....",
+    "..########....",
+    "...######.....",
+]
+SKY_REINDEER_NOSE = (13, 4)
+SKY_REINDEER_CHEST = (10, 8)
+SKY_REINDEER_RUMP = (1, 7)
+SKY_REINDEER_LEFTS = [33, 46, 59, 72]
+
+# Gallop: stretched out, gathered under, in between.
+SKY_REINDEER_LEGS = [
+    [
+        "..##....##....",
+        ".#.......#....",
+        "#.........#...",
+    ],
+    [
+        "...##..##.....",
+        "....#..#......",
+        "...#....#.....",
+    ],
+    [
+        "..#.#..#.#....",
+        "..#.#..#.#....",
+        ".#..#..#..#...",
+    ],
+]
+
+
+def sky_stamp(image, rows, left, top, colour):
+    for y, row in enumerate(rows):
+        for x, cell in enumerate(row):
+            if cell == "#":
+                image.putpixel((left + x, top + y), colour)
+
+
+def sky_line(image, start, end, colour):
+    (x0, y0), (x1, y1) = start, end
+    steps = max(abs(x1 - x0), abs(y1 - y0))
+    for step in range(steps + 1):
+        x = x0 + round((x1 - x0) * step / steps)
+        y = y0 + round((y1 - y0) * step / steps)
+        image.putpixel((x, y), colour)
+
+
+def sky_sleigh():
+    image = new(SKY_SLEIGH_FRAME_WIDTH, SKY_SLEIGH_FRAME_HEIGHT * SKY_SLEIGH_LEG_FRAMES)
+    for frame in range(SKY_SLEIGH_LEG_FRAMES):
+        top = frame * SKY_SLEIGH_FRAME_HEIGHT + SKY_SLEIGH_TOP
+        sky_stamp(image, SKY_SLEIGH_BODY, 0, top, SKY_SLEIGH_SILHOUETTE)
+        # The team climbs: each reindeer one pixel higher than the one behind it.
+        tops = [top + 1 - index for index in range(len(SKY_REINDEER_LEFTS))]
+        for index, (left, deer_top) in enumerate(zip(SKY_REINDEER_LEFTS, tops)):
+            sky_stamp(image, SKY_REINDEER_UPPER, left, deer_top, SKY_SLEIGH_SILHOUETTE)
+            legs = SKY_REINDEER_LEGS[(frame + index) % SKY_SLEIGH_LEG_FRAMES]
+            sky_stamp(image, legs, left, deer_top + len(SKY_REINDEER_UPPER), SKY_SLEIGH_SILHOUETTE)
+        rump_x, rump_y = SKY_REINDEER_RUMP
+        chest_x, chest_y = SKY_REINDEER_CHEST
+        hand = (SKY_SLEIGH_HAND[0], top + SKY_SLEIGH_HAND[1])
+        sky_line(image, hand, (SKY_REINDEER_LEFTS[0] + rump_x, tops[0] + rump_y),
+                 SKY_SLEIGH_SILHOUETTE)
+        for index in range(len(SKY_REINDEER_LEFTS) - 1):
+            sky_line(image, (SKY_REINDEER_LEFTS[index] + chest_x, tops[index] + chest_y),
+                     (SKY_REINDEER_LEFTS[index + 1] + rump_x, tops[index + 1] + rump_y),
+                     SKY_SLEIGH_SILHOUETTE)
+        nose_x, nose_y = SKY_REINDEER_NOSE
+        nose = (SKY_REINDEER_LEFTS[-1] + nose_x, tops[-1] + nose_y)
+        for dx, dy in ((1, 0), (0, -1), (0, 1)):
+            image.putpixel((nose[0] + dx, nose[1] + dy), SKY_SLEIGH_NOSE_GLOW)
+        image.putpixel(nose, SKY_SLEIGH_NOSE)
+    return image
+
+
 def main():
     minecraft_jar = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_MINECRAFT_JAR
     save(snow_cap_top(), BLOCK, "snow_cap_top")
@@ -1512,6 +1630,7 @@ def main():
     save(yule_log_top(), BLOCK, "yule_log_top")
     save(yule_log_bottom(), BLOCK, "yule_log_bottom")
     save(poinsettia(), BLOCK, "poinsettia")
+    save(sky_sleigh(), ASSETS / "textures/environment", "santa_sleigh")
 
 
 if __name__ == "__main__":

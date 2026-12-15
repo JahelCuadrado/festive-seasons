@@ -54,6 +54,8 @@
   "config.festiveseasons.poinsettias.description": "Gelincikler kırmızı Atatürk çiçeklerine benzer: dikili, saksıda ve demir golemin elinde.",
   "config.festiveseasons.northern_lights": "Kuzey ışıkları",
   "config.festiveseasons.northern_lights.description": "Kar yağan her yerde gece gökyüzünde yumuşak yeşil ve mor ışıklar dalgalanır.",
+  "config.festiveseasons.santa_sleigh": "Gökyüzünde Noel Baba",
+  "config.festiveseasons.santa_sleigh.description": "Yaklaşık üç geceden birinde Noel Baba'nın kızağı ve ren geyikleri, önde parlayan kırmızı bir burunla ayın önünden geçer.",
   "config.festiveseasons.christmas_menu": "Noel menüsü",
   "config.festiveseasons.christmas_menu.description": "Başlık ekranında Noel yazıları ve usulca yağan kar.",
   "config.festiveseasons.group.creatures": "Yaratıklar",

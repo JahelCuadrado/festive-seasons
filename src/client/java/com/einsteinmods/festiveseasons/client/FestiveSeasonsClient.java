@@ -5,6 +5,7 @@ import com.einsteinmods.festiveseasons.client.config.FestiveSeasonsSettingsScree
 import com.einsteinmods.festiveseasons.client.entity.ScarfLayers;
 import com.einsteinmods.festiveseasons.client.model.FestiveModels;
 import com.einsteinmods.festiveseasons.client.sky.NorthernLights;
+import com.einsteinmods.festiveseasons.client.sky.SantaSleigh;
 import com.einsteinmods.festiveseasons.client.sound.ChristmasSounds;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
@@ -16,8 +17,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
 /**
- * Client entrypoint: settings, model wrappers, scarf layers, far-off sounds, northern lights and
- * the settings key.
+ * Client entrypoint: settings, model wrappers, scarf layers, far-off sounds, northern lights,
+ * Santa's sleigh and the settings key.
  */
 public final class FestiveSeasonsClient implements ClientModInitializer {
   /** The date is checked once a minute, so the season starts and ends on its own. */
@@ -46,6 +47,7 @@ public final class FestiveSeasonsClient implements ClientModInitializer {
   private void onClientTick(Minecraft minecraft) {
     christmasSounds.tick(minecraft);
     NorthernLights.tick(minecraft);
+    SantaSleigh.tick(minecraft);
     if (--ticksToSeasonCheck <= 0) {
       ticksToSeasonCheck = SEASON_CHECK_TICKS;
       FestiveSeasonsState.refresh();

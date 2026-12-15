@@ -54,6 +54,8 @@
   "config.festiveseasons.poinsettias.description": "I papaveri sembrano stelle di Natale rosse: piantati, nei vasi e in mano al golem di ferro.",
   "config.festiveseasons.northern_lights": "Aurore boreali",
   "config.festiveseasons.northern_lights.description": "Tenui luci verdi e viola ondeggiano nel cielo notturno ovunque nevichi.",
+  "config.festiveseasons.santa_sleigh": "Babbo Natale nel cielo",
+  "config.festiveseasons.santa_sleigh.description": "Circa una notte su tre, la slitta di Babbo Natale e le sue renne passano davanti alla luna, guidate da un naso rosso luminoso.",
   "config.festiveseasons.christmas_menu": "Menu natalizio",
   "config.festiveseasons.christmas_menu.description": "Frasi festose e neve che cade dolcemente nella schermata del titolo.",
   "config.festiveseasons.group.creatures": "Creature",

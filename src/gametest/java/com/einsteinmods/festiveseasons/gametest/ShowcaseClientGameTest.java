@@ -2,6 +2,7 @@ package com.einsteinmods.festiveseasons.gametest;
 
 import com.einsteinmods.festiveseasons.client.FestiveSeasonsState;
 import com.einsteinmods.festiveseasons.config.FestiveSeasonsSettings;
+import com.einsteinmods.festiveseasons.core.SantaFlight;
 import com.einsteinmods.festiveseasons.core.SnowStyle;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -25,9 +26,9 @@ import net.minecraft.world.phys.AABB;
  * a mule with bells, and (x 92-103) Christmas food and poinsettias (placed, potted, in item frames
  * and held by an iron golem); shot by day and by night plus close-ups, then the northern lights in
  * a snowy patch at x 112-127, after a first shot of the Christmas title screen (vanilla panorama,
- * falling snow, festive splash), and a roofed hut at x -32..-24 with the same stairs, fence, slab
- * and leaves inside and outside (snow only outside); the trees are shot in both snow styles. Saved
- * in {@code build/run/clientGameTest/screenshots}.
+ * falling snow, festive splash), Santa's sleigh crossing a full moon, and a roofed hut at x
+ * -32..-24 with the same stairs, fence, slab and leaves inside and outside (snow only outside); the
+ * trees are shot in both snow styles. Saved in {@code build/run/clientGameTest/screenshots}.
  */
 public final class ShowcaseClientGameTest implements FabricClientGameTest {
   private static final int IMAGE_WIDTH = 1280;
@@ -42,6 +43,17 @@ public final class ShowcaseClientGameTest implements FabricClientGameTest {
   private static final AABB MENAGERIE = new AABB(58, -64, 0, 90, -50, 20);
   private static final AABB PANTRY = new AABB(90, -64, -2, 106, -50, 8);
   private static final int TITLE_FADE_TICKS = 60;
+
+  /**
+   * A Santa night ({@link SantaFlight#isSantaNight}) with a full moon (day 8 of the 8-day cycle).
+   */
+  private static final long SANTA_DAY = 8;
+
+  /** Shots before and after the middle of the crossing, in ticks. */
+  private static final int SANTA_SHOT_OFFSET_TICKS = 48;
+
+  /** Facing the moon at mid-crossing: east, 67.5 degrees up. */
+  private static final String SANTA_VIEW = "tp @p 50 -58 0 -90 -67.5";
 
   /** Northern lights fade in over five seconds after the once-a-second biome check. */
   private static final int AURORA_FADE_TICKS = 160;
@@ -158,6 +170,7 @@ public final class ShowcaseClientGameTest implements FabricClientGameTest {
       context.takeScreenshot("yard_night_later");
       shot(context, server, "tp @p 47 -58.6 -0.5 0 20", "lanterns_close_night", SHORT_SETTLE_TICKS);
       shot(context, server, "tp @p 63 -59 2 0 8", "goats_night", SHORT_SETTLE_TICKS);
+      santaShots(context, server);
       // Northern lights only show where it snows: the far east of the scene becomes a snowy biome
       // (fillbiome needs the chunks loaded, so it runs once the player is there).
       server.runCommand("tp @p 120 -58 0 180 -25");
@@ -174,6 +187,24 @@ public final class ShowcaseClientGameTest implements FabricClientGameTest {
 
       context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
     }
+  }
+
+  /**
+   * Santa's sleigh crossing the moon, time frozen just before, at and just after mid-crossing; the
+   * night is then set back for the shots that follow.
+   */
+  private static void santaShots(ClientGameTestContext context, TestServerContext server) {
+    if (!SantaFlight.isSantaNight(SANTA_DAY)) {
+      throw new AssertionError("Day " + SANTA_DAY + " is no longer a Santa night");
+    }
+    long middle = SANTA_DAY * SantaFlight.TICKS_PER_DAY + SantaFlight.MIDDLE_TICK;
+    server.runCommand("time set " + (middle - SANTA_SHOT_OFFSET_TICKS));
+    shot(context, server, SANTA_VIEW, "santa_sleigh_before_night", SHORT_SETTLE_TICKS);
+    server.runCommand("time set " + middle);
+    shot(context, server, SANTA_VIEW, "santa_sleigh_moon_night", SHORT_SETTLE_TICKS);
+    server.runCommand("time set " + (middle + SANTA_SHOT_OFFSET_TICKS));
+    shot(context, server, SANTA_VIEW, "santa_sleigh_after_night", SHORT_SETTLE_TICKS);
+    server.runCommand("time set 18000");
   }
 
   /**
@@ -209,6 +240,7 @@ public final class ShowcaseClientGameTest implements FabricClientGameTest {
             defaults.christmasFood(),
             defaults.poinsettias(),
             defaults.northernLights(),
+            defaults.santaSleigh(),
             defaults.christmasMenu(),
             false,
             defaults.tinsel(),

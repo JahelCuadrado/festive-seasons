@@ -92,6 +92,7 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
   private final TickBoxControl christmasFood;
   private final TickBoxControl poinsettias;
   private final TickBoxControl northernLights;
+  private final TickBoxControl santaSleigh;
   private final TickBoxControl christmasMenu;
   private final TickBoxControl snowGolems;
   private final TickBoxControl santaHats;
@@ -155,6 +156,7 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
     christmasFood = tickBox("christmas_food", settings.showsChristmasFood(), true);
     poinsettias = tickBox("poinsettias", settings.showsPoinsettias(), true);
     northernLights = tickBox("northern_lights", settings.showsNorthernLights(), true);
+    santaSleigh = tickBox("santa_sleigh", settings.showsSantaSleigh(), true);
     christmasMenu = tickBox("christmas_menu", settings.showsChristmasMenu(), true);
     scarves = tickBox("scarves", settings.showsScarves(), true);
     snowGolems = tickBox("snow_golems", settings.showsSnowGolems(), true);
@@ -193,6 +195,7 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
     addControl(christmasFood);
     addControl(poinsettias);
     addControl(northernLights);
+    addControl(santaSleigh);
     addControl(christmasMenu);
     list.addGroup(group("creatures"), groupDescription("creatures"));
     addControl(scarves);
@@ -391,6 +394,7 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
         christmasFood.get(),
         poinsettias.get(),
         northernLights.get(),
+        santaSleigh.get(),
         christmasMenu.get(),
         musicBox.get(),
         tinsel.get(),

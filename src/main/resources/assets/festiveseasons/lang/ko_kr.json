@@ -54,6 +54,8 @@
   "config.festiveseasons.poinsettias.description": "양귀비가 빨간 포인세티아처럼 보입니다. 심은 것, 화분에 든 것, 철 골렘이 든 것 모두요.",
   "config.festiveseasons.northern_lights": "오로라",
   "config.festiveseasons.northern_lights.description": "눈이 내리는 곳이라면 밤하늘에 부드러운 초록빛과 보랏빛이 일렁입니다.",
+  "config.festiveseasons.santa_sleigh": "하늘을 나는 산타",
+  "config.festiveseasons.santa_sleigh.description": "사흘 밤에 한 번쯤 산타의 썰매와 순록이 달 앞을 가로질러 날아갑니다. 맨 앞에서 빨간 코가 빛납니다.",
   "config.festiveseasons.christmas_menu": "크리스마스 메뉴",
   "config.festiveseasons.christmas_menu.description": "타이틀 화면에 크리스마스 문구와 부드럽게 내리는 눈.",
   "config.festiveseasons.group.creatures": "생물",

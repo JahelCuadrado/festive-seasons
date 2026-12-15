@@ -54,6 +54,8 @@
   "config.festiveseasons.poinsettias.description": "ポピーが赤いポインセチアに見えます。植えたもの、植木鉢のもの、アイアンゴーレムが持つものも。",
   "config.festiveseasons.northern_lights": "オーロラ",
   "config.festiveseasons.northern_lights.description": "雪が降る場所では、夜空にやわらかな緑と紫の光が揺らめきます。",
+  "config.festiveseasons.santa_sleigh": "空を駆けるサンタ",
+  "config.festiveseasons.santa_sleigh.description": "3晩に1晩ほど、サンタのそりとトナカイが月の前を横切ります。先頭では赤い鼻が光っています。",
   "config.festiveseasons.christmas_menu": "クリスマスのメニュー",
   "config.festiveseasons.christmas_menu.description": "タイトル画面にクリスマスのスプラッシュテキストと、静かに降る雪。",
   "config.festiveseasons.group.creatures": "生き物",
