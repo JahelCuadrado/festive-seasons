@@ -1,7 +1,6 @@
 package com.einsteinmods.festiveseasons.config;
 
-import com.einsteinmods.festiveseasons.core.BellFrequency;
-import com.einsteinmods.festiveseasons.core.SeasonWindow;
+import com.einsteinmods.festiveseasons.core.HolidayChoice;
 import com.einsteinmods.festiveseasons.core.SnowStyle;
 import org.jspecify.annotations.Nullable;
 
@@ -9,7 +8,8 @@ import org.jspecify.annotations.Nullable;
  * On-disk shape of {@code config/festiveseasons.json}. A missing field (Gson reads it as null)
  * takes its default, so a file written by an older version keeps working.
  *
- * @param season when the Christmas look shows; default always
+ * @param season which holiday look shows (by the calendar, one all year, or none); default by the
+ *     calendar
  * @param snowyLeaves snow on the top of leaves; default on
  * @param decoratedTrees some whole trees get lights; default on
  * @param decoratedTreePercent share of trees decorated, 1-100; default 20
@@ -17,13 +17,12 @@ import org.jspecify.annotations.Nullable;
  * @param scarves scarves on iron golems and tamed wolves and cats; default on
  * @param festiveChests Christmas chests in several wrappings; default on
  * @param coldColours wintry grass and foliage colours; default on
- * @param sleighBells far-off sleigh bells now and then; default off (the sound is being replaced)
- * @param bellFrequency how often the bells are heard; default normal
  * @param frostedGlass frost along the edges of glass windows and panes; default on
  * @param snowGolems snow golems without their pumpkin, with a carrot nose, hat and scarf; default
  *     on
  * @param santaHats Santa hats on villagers, zombie villagers and wandering traders; default on
- * @param snowyRoofs snow on top of fences, walls, stairs and slabs; default on
+ * @param snowyRoofs snow on everything out in the open (ground, block tops, fences, walls, stairs,
+ *     slabs) in the Overworld, growing from 1 to 15 December; default on
  * @param warmLight warmer, cosier colour of torch and lantern light; default on
  * @param santaTrader the wandering trader dressed as Santa Claus and its llamas as reindeer;
  *     default on
@@ -39,14 +38,33 @@ import org.jspecify.annotations.Nullable;
  * @param northernLights soft northern lights in the night sky of cold biomes; default on
  * @param santaSleigh Santa's sleigh crossing the moon on some nights; default on
  * @param christmasMenu festive splash texts and falling snow on the title screen; default on
- * @param musicBox a far-off music box playing a carol now and then; default on
  * @param tinsel swags of shiny tinsel draped around decorated trees; default off (the lights alone
  *     keep a tree uncluttered)
  * @param snowStyle how the snow on leaves looks; default snowy white leaves
+ * @param pumpkinFaces Halloween: carved pumpkins and jack o'lanterns show varied faces; default on
+ * @param fenceCobwebs Halloween: a cobweb on some fences; default on
+ * @param villagerCostumes Halloween: villagers wear a costume by profession; default on
+ * @param mobCostumes Halloween: some monsters and every iron golem wear a pumpkin, some zombies and
+ *     skeletons a joke knife; default on
+ * @param spookyTrees Halloween: some whole trees get cobwebs (as many as {@code
+ *     decoratedTreePercent}); default on
+ * @param witchFlight Halloween: a witch on a broom crosses the moon on some nights; default on
+ * @param batFlocks Halloween: now and then a flock of bats flies past at night; default on
+ * @param nightSpirits Halloween: rarely, a glowing spirit floats by at night; default on
+ * @param coffinChests Halloween: plain chests look like coffins; default on
+ * @param leafWreaths Halloween: a wreath of dry leaves with a little pumpkin on doors; default on
+ * @param petCostumes Halloween: tamed wolves are spiders, tamed cats have bat wings; default on
+ * @param bloodMoon Halloween: on some nights the moon is red; default on
+ * @param reaperTrader Halloween: the wandering trader is the Grim Reaper; default on
+ * @param paperGarlands Halloween: paper bats and pumpkins hang from stair roofs; default on
+ * @param watchingEyes Halloween: glowing eyes among the leaves at night; default on
+ * @param halloweenMenu Halloween: Halloween splash texts on the title screen; default on
+ * @param halloweenSounds Halloween: a wolf howling far off at night, crows by day; default on
+ * @param sleighBells sleigh bells far off now and then and while Santa crosses the moon; default on
  */
 public record FestiveSeasonsSettings(
     int schemaVersion,
-    @Nullable SeasonWindow season,
+    @Nullable HolidayChoice season,
     @Nullable Boolean snowyLeaves,
     @Nullable Boolean decoratedTrees,
     @Nullable Integer decoratedTreePercent,
@@ -54,8 +72,6 @@ public record FestiveSeasonsSettings(
     @Nullable Boolean scarves,
     @Nullable Boolean festiveChests,
     @Nullable Boolean coldColours,
-    @Nullable Boolean sleighBells,
-    @Nullable BellFrequency bellFrequency,
     @Nullable Boolean frostedGlass,
     @Nullable Boolean snowGolems,
     @Nullable Boolean santaHats,
@@ -72,9 +88,26 @@ public record FestiveSeasonsSettings(
     @Nullable Boolean northernLights,
     @Nullable Boolean santaSleigh,
     @Nullable Boolean christmasMenu,
-    @Nullable Boolean musicBox,
     @Nullable Boolean tinsel,
-    @Nullable SnowStyle snowStyle) {
+    @Nullable SnowStyle snowStyle,
+    @Nullable Boolean pumpkinFaces,
+    @Nullable Boolean fenceCobwebs,
+    @Nullable Boolean villagerCostumes,
+    @Nullable Boolean mobCostumes,
+    @Nullable Boolean spookyTrees,
+    @Nullable Boolean witchFlight,
+    @Nullable Boolean batFlocks,
+    @Nullable Boolean nightSpirits,
+    @Nullable Boolean coffinChests,
+    @Nullable Boolean leafWreaths,
+    @Nullable Boolean petCostumes,
+    @Nullable Boolean bloodMoon,
+    @Nullable Boolean reaperTrader,
+    @Nullable Boolean paperGarlands,
+    @Nullable Boolean watchingEyes,
+    @Nullable Boolean halloweenMenu,
+    @Nullable Boolean halloweenSounds,
+    @Nullable Boolean sleighBells) {
   public static final int CURRENT_SCHEMA_VERSION = 1;
   public static final String FILE_NAME = "festiveseasons.json";
   public static final int MINIMUM_TREE_PERCENT = 1;
@@ -84,7 +117,7 @@ public record FestiveSeasonsSettings(
   public static final FestiveSeasonsSettings DEFAULTS =
       new FestiveSeasonsSettings(
           CURRENT_SCHEMA_VERSION,
-          SeasonWindow.ALWAYS,
+          HolidayChoice.AUTOMATIC,
           true,
           true,
           DEFAULT_TREE_PERCENT,
@@ -92,9 +125,6 @@ public record FestiveSeasonsSettings(
           true,
           true,
           true,
-          false,
-          BellFrequency.NORMAL,
-          true,
           true,
           true,
           true,
@@ -112,10 +142,28 @@ public record FestiveSeasonsSettings(
           true,
           true,
           false,
-          SnowStyle.SNOWY_LEAVES);
+          SnowStyle.SNOWY_LEAVES,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true);
 
-  public SeasonWindow seasonOrDefault() {
-    return season == null ? SeasonWindow.ALWAYS : season;
+  public HolidayChoice seasonOrDefault() {
+    return season == null ? HolidayChoice.AUTOMATIC : season;
   }
 
   public boolean showsSnowyLeaves() {
@@ -147,15 +195,6 @@ public record FestiveSeasonsSettings(
 
   public boolean showsColdColours() {
     return coldColours == null || coldColours;
-  }
-
-  /** Off unless chosen: the bells' sound is being replaced. */
-  public boolean playsSleighBells() {
-    return sleighBells != null && sleighBells;
-  }
-
-  public BellFrequency bellFrequencyOrDefault() {
-    return bellFrequency == null ? BellFrequency.NORMAL : bellFrequency;
   }
 
   public boolean showsFrostedGlass() {
@@ -222,15 +261,83 @@ public record FestiveSeasonsSettings(
     return christmasMenu == null || christmasMenu;
   }
 
-  public boolean playsMusicBox() {
-    return musicBox == null || musicBox;
-  }
-
   public boolean showsTinsel() {
     return tinsel != null && tinsel;
   }
 
   public SnowStyle snowStyleOrDefault() {
     return snowStyle == null ? SnowStyle.SNOWY_LEAVES : snowStyle;
+  }
+
+  public boolean showsPumpkinFaces() {
+    return pumpkinFaces == null || pumpkinFaces;
+  }
+
+  public boolean showsFenceCobwebs() {
+    return fenceCobwebs == null || fenceCobwebs;
+  }
+
+  public boolean showsVillagerCostumes() {
+    return villagerCostumes == null || villagerCostumes;
+  }
+
+  public boolean showsMobCostumes() {
+    return mobCostumes == null || mobCostumes;
+  }
+
+  public boolean showsSpookyTrees() {
+    return spookyTrees == null || spookyTrees;
+  }
+
+  public boolean showsWitchFlight() {
+    return witchFlight == null || witchFlight;
+  }
+
+  public boolean showsBatFlocks() {
+    return batFlocks == null || batFlocks;
+  }
+
+  public boolean showsNightSpirits() {
+    return nightSpirits == null || nightSpirits;
+  }
+
+  public boolean showsCoffinChests() {
+    return coffinChests == null || coffinChests;
+  }
+
+  public boolean showsLeafWreaths() {
+    return leafWreaths == null || leafWreaths;
+  }
+
+  public boolean showsPetCostumes() {
+    return petCostumes == null || petCostumes;
+  }
+
+  public boolean showsBloodMoon() {
+    return bloodMoon == null || bloodMoon;
+  }
+
+  public boolean showsReaperTrader() {
+    return reaperTrader == null || reaperTrader;
+  }
+
+  public boolean showsPaperGarlands() {
+    return paperGarlands == null || paperGarlands;
+  }
+
+  public boolean showsWatchingEyes() {
+    return watchingEyes == null || watchingEyes;
+  }
+
+  public boolean showsHalloweenMenu() {
+    return halloweenMenu == null || halloweenMenu;
+  }
+
+  public boolean playsHalloweenSounds() {
+    return halloweenSounds == null || halloweenSounds;
+  }
+
+  public boolean playsSleighBells() {
+    return sleighBells == null || sleighBells;
   }
 }

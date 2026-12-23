@@ -9,6 +9,16 @@ repositories {
 		url = 'https://maven.terraformersmc.com/releases'
 		content { includeGroup 'com.terraformersmc' }
 	}
+	// Distant Horizons API (compile only): its far terrain gets the snow too (compat/DistantSnow).
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter { includeGroup 'maven.modrinth' }
+	}
 }
 
 version = project.mod_version
@@ -42,16 +52,33 @@ fabricApi {
 // Client GameTests open a real game window: start it muted, small and capped at 30 FPS, so it
 // stays light while the machine is in use. The run directory is cleared before each run
 // (deleteGameTestRunDir), so the options are written right before launch.
+// Dev-only recording of the mod page's animations, never part of `build` or the jar: the client
+// GameTest run then only records, one screenshot per frame. ./gradlew --no-daemon recordDemoGifs
+def recordingDemo = gradle.startParameter.taskNames.any { it.endsWith("recordDemoGifs") }
+def demoFramesDir = layout.buildDirectory.dir("demo-frames").get().asFile.absolutePath
+
 loom.runs.matching { it.name == "clientGameTest" }.configureEach {
 	programArgs "--width", "320", "--height", "240"
+	if (recordingDemo) {
+		vmArg "-Dfestiveseasons.demoFramesDir=${demoFramesDir}"
+		vmArg "-Dfestiveseasons.demoOnly=${project.findProperty('demoOnly') ?: ''}"
+	}
 }
 
 tasks.named("runClientGameTest") {
 	def optionsFile = file("build/run/clientGameTest/options.txt")
+	def options = "soundCategory_master:0.0\nmaxFps:30\nrenderDistance:${recordingDemo ? 8 : 2}\n"
 	doFirst {
 		optionsFile.parentFile.mkdirs()
-		optionsFile.text = "soundCategory_master:0.0\nmaxFps:30\nrenderDistance:2\n"
+		optionsFile.text = options
 	}
+}
+
+tasks.register("recordDemoGifs", Exec) {
+	description = "Records the mod page's animations (dev only)."
+	dependsOn "runClientGameTest"
+	commandLine "sh", file("src/gametest/encode-demo-gifs.sh").absolutePath, demoFramesDir,
+			file("docs/media").absolutePath
 }
 
 dependencies {
@@ -62,6 +89,7 @@ dependencies {
 	// Optional at runtime ("recommends" in fabric.mod.json): "Configure" button in the mod list.
 	clientCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 	localRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
+	clientCompileOnly "maven.modrinth:distanthorizons:${project.distant_horizons_version}"
 
 	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
 	testImplementation platform("org.junit:junit-bom:${project.junit_version}")

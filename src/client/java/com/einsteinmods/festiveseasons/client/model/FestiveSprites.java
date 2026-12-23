@@ -1,18 +1,23 @@
 package com.einsteinmods.festiveseasons.client.model;
 
 import com.einsteinmods.festiveseasons.FestiveSeasons;
+import com.einsteinmods.festiveseasons.core.SnowEdge;
 import com.einsteinmods.festiveseasons.core.TinselColour;
 import com.einsteinmods.festiveseasons.core.TreeDecorations;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelDebugName;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.block.Block;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The mod's block-atlas sprites, baked once per model bake ({@link ModelBaker#compute}) and shared
@@ -23,34 +28,16 @@ record FestiveSprites(
     Material.Baked snowSide,
     List<Material.Baked> lightLayouts,
     Material.Baked doorWreath,
+    Material.Baked leafWreath,
     Material.Baked frostEdge,
     List<Material.Baked> garlandLayouts,
     List<Material.Baked> tinselLayouts,
-    Map<String, SnowyLeafSprites> snowyLeafSprites) {
-
-  /**
-   * Vanilla leaves with their own snowy-leaves sprites ({@code snowy_<name>} and {@code
-   * snowy_<name>_side}, drawn from vanilla's leaf textures by {@code tools/make_textures.py}).
-   */
-  private static final List<String> SNOWY_LEAF_SPECIES =
-      List.of(
-          "oak_leaves",
-          "spruce_leaves",
-          "birch_leaves",
-          "jungle_leaves",
-          "acacia_leaves",
-          "cherry_leaves",
-          "dark_oak_leaves",
-          "pale_oak_leaves",
-          "mangrove_leaves",
-          "red_poplar_leaves",
-          "orange_poplar_leaves",
-          "yellow_poplar_leaves",
-          "azalea_leaves",
-          "flowering_azalea_leaves");
-
-  /** Leaves of other mods take the oak pattern. */
-  private static final String FALLBACK_SPECIES = "oak_leaves";
+    List<Material.Baked> fenceCobwebLayouts,
+    List<Material.Baked> leafCobwebLayouts,
+    List<Material.Baked> paperGarlandLayouts,
+    Material.Baked groundSnowSide,
+    SpriteFinder blockSprites,
+    Map<TextureAtlasSprite, Optional<SnowCopies>> snowCopies) {
 
   private static final ModelDebugName DEBUG_NAME = () -> FestiveSeasons.MOD_ID + " festive sprites";
 
@@ -63,25 +50,82 @@ record FestiveSprites(
         sprite(baker, "snow_cap_side"),
         layouts(baker, "lights_"),
         sprite(baker, "door_wreath"),
+        sprite(baker, "leaf_wreath"),
         sprite(baker, "frost_edge"),
         layouts(baker, "garland_"),
         tinsel(baker),
-        snowyLeaves(baker));
+        List.of(sprite(baker, "fence_cobweb_1"), sprite(baker, "fence_cobweb_2")),
+        List.of(sprite(baker, "leaf_cobweb_1"), sprite(baker, "leaf_cobweb_2")),
+        List.of(sprite(baker, "paper_garland_1"), sprite(baker, "paper_garland_2")),
+        vanillaSprite(baker, "grass_block_snow"),
+        baker.materials().spriteFinder(AtlasIds.BLOCKS),
+        new ConcurrentHashMap<>());
   }
 
-  /** Top and side sprites of the "snowy leaves" snow style for the leaves {@code block}. */
-  SnowyLeafSprites snowyLeaves(Block block) {
-    Identifier id = BuiltInRegistries.BLOCK.getKey(block);
-    SnowyLeafSprites own =
-        id.getNamespace().equals(Identifier.DEFAULT_NAMESPACE)
-            ? snowyLeafSprites.get(id.getPath())
-            : null;
-    return own != null ? own : snowyLeafSprites.get(FALLBACK_SPECIES);
+  /**
+   * The snowy copies ({@link SnowySpriteSource}) of the block sprite {@code sprite}, or null when
+   * it has none (one of the mod's own sprites, or a texture outside {@code block/}). Looked up once
+   * per sprite and remembered; later calls allocate nothing.
+   */
+  @Nullable SnowCopies snowCopies(TextureAtlasSprite sprite) {
+    Optional<SnowCopies> copies = snowCopies.get(sprite);
+    if (copies == null) {
+      copies = findSnowCopies(sprite);
+      snowCopies.put(sprite, copies);
+    }
+    return copies.orElse(null);
+  }
+
+  private static Optional<SnowCopies> findSnowCopies(TextureAtlasSprite sprite) {
+    Identifier name = sprite.contents().name();
+    if (!SnowySpriteSource.isBlockTexture(name)) {
+      return Optional.empty();
+    }
+    Material.@Nullable Baked snow = stitched(SnowySpriteSource.snowId(name));
+    if (snow == null) {
+      return Optional.empty();
+    }
+    return Optional.of(
+        new SnowCopies(
+            snow,
+            stitched(SnowySpriteSource.edgeId(name, SnowEdge.Side.TOP)),
+            stitched(SnowySpriteSource.edgeId(name, SnowEdge.Side.LEFT)),
+            stitched(SnowySpriteSource.edgeId(name, SnowEdge.Side.BOTTOM)),
+            stitched(SnowySpriteSource.edgeId(name, SnowEdge.Side.RIGHT)),
+            SnowySpriteSource.isOverlay(name)));
+  }
+
+  /** The block-atlas sprite {@code id}, or null when the atlas does not hold it. */
+  private static Material.@Nullable Baked stitched(Identifier id) {
+    TextureAtlasSprite sprite =
+        Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(id);
+    return sprite.contents().name().equals(id) ? new Material.Baked(sprite, false) : null;
+  }
+
+  private static Material.Baked vanillaSprite(ModelBaker baker, String name) {
+    return baker
+        .materials()
+        .get(new Material(Identifier.withDefaultNamespace("block/" + name)), DEBUG_NAME);
+  }
+
+  /** Sprite of fence cobweb layout {@code layout} ({@code FenceCobwebs#layout}, from 1). */
+  Material.Baked fenceCobweb(int layout) {
+    return fenceCobwebLayouts.get(layout - 1);
   }
 
   /** Sprite of light layout {@code layout} ({@code TreeDecorations#lightLayout}, from 1). */
   Material.Baked lights(int layout) {
     return lightLayouts.get(layout - 1);
+  }
+
+  /** Spooky trees' corner web, layout {@code layout} ({@code FenceCobwebs#layout}, from 1). */
+  Material.Baked leafCobweb(int layout) {
+    return leafCobwebLayouts.get(layout - 1);
+  }
+
+  /** Halloween's paper garland, layout {@code layout} ({@code PaperGarlands#layout}, from 1). */
+  Material.Baked paperGarland(int layout) {
+    return paperGarlandLayouts.get(layout - 1);
   }
 
   /** Sprite of garland layout {@code layout} ({@code TreeDecorations#lightLayout}, from 1). */
@@ -111,17 +155,6 @@ record FestiveSprites(
     return List.of(sprites);
   }
 
-  private static Map<String, SnowyLeafSprites> snowyLeaves(ModelBaker baker) {
-    Map<String, SnowyLeafSprites> sprites = new HashMap<>();
-    for (String species : SNOWY_LEAF_SPECIES) {
-      sprites.put(
-          species,
-          new SnowyLeafSprites(
-              sprite(baker, "snowy_" + species), sprite(baker, "snowy_" + species + "_side")));
-    }
-    return Map.copyOf(sprites);
-  }
-
   private static List<Material.Baked> layouts(ModelBaker baker, String prefix) {
     Material.Baked[] layouts = new Material.Baked[TreeDecorations.LIGHT_LAYOUTS];
     for (int index = 0; index < layouts.length; index++) {
@@ -134,6 +167,28 @@ record FestiveSprites(
     return baker.materials().get(new Material(FestiveSeasons.id("block/" + name)), DEBUG_NAME);
   }
 
-  /** The white top and the white fringe of one kind of leaves (snow style "snowy leaves"). */
-  record SnowyLeafSprites(Material.Baked top, Material.Baked side) {}
+  /**
+   * A block sprite's copies: the sprite mixed towards snow by today's cover ({@link
+   * SnowySpriteSource}), the whole sprite with the snowy edge along its top (and, for blocks that
+   * can lie down, along its other sides); {@code overlay} is true for a side overlay (the grass
+   * side's).
+   */
+  record SnowCopies(
+      Material.Baked snow,
+      Material.@Nullable Baked edgeTop,
+      Material.@Nullable Baked edgeLeft,
+      Material.@Nullable Baked edgeBottom,
+      Material.@Nullable Baked edgeRight,
+      boolean overlay) {
+
+    /** The copy with the snowy edge along {@code side}, or null when there is none. */
+    Material.@Nullable Baked edge(SnowEdge.Side side) {
+      return switch (side) {
+        case TOP -> edgeTop;
+        case LEFT -> edgeLeft;
+        case BOTTOM -> edgeBottom;
+        case RIGHT -> edgeRight;
+      };
+    }
+  }
 }

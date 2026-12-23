@@ -108,13 +108,16 @@ public final class NorthernLights {
       ticksToCheck = 0;
     } else if (--ticksToCheck <= 0) {
       ticksToCheck = CHECK_TICKS;
+      // With snow on the ground everywhere ("Snowy ground and roofs"), every biome; else only
+      // those cold enough to snow.
       BlockPos position = minecraft.player.blockPosition();
       whereItSnows =
-          minecraft
-              .level
-              .getBiome(position)
-              .value()
-              .coldEnoughToSnow(position, minecraft.level.getSeaLevel());
+          FestiveSeasonsState.look().snowyRoofs()
+              || minecraft
+                  .level
+                  .getBiome(position)
+                  .value()
+                  .coldEnoughToSnow(position, minecraft.level.getSeaLevel());
     }
     float target = whereItSnows ? 1.0F : 0.0F;
     if (fade != target) {

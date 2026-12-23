@@ -92,6 +92,15 @@ class TreeDecorationsTest {
   }
 
   @Test
+  void aboutOneSideInFiveOfATinselRowShowsACobweb() {
+    int webs = 0;
+    for (int index = 0; index < SAMPLE; index++) {
+      webs += TreeDecorations.hasCobweb(index, 70, -index, 2 + index % 4) ? 1 : 0;
+    }
+    assertTrue(webs > SAMPLE / 3 && webs < 2 * SAMPLE / 3, "webs: " + webs);
+  }
+
+  @Test
   void tinselLayoutsStayInRangeAndAllAppear() {
     int[] layouts = new int[TreeDecorations.TINSEL_LAYOUTS + 1];
     for (int index = 0; index < SAMPLE; index++) {

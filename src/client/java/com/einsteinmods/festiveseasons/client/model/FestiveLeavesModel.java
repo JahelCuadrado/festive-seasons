@@ -2,6 +2,7 @@ package com.einsteinmods.festiveseasons.client.model;
 
 import com.einsteinmods.festiveseasons.client.FestiveLook;
 import com.einsteinmods.festiveseasons.client.FestiveSeasonsState;
+import com.einsteinmods.festiveseasons.core.FenceCobwebs;
 import com.einsteinmods.festiveseasons.core.SnowStyle;
 import com.einsteinmods.festiveseasons.core.TinselColour;
 import com.einsteinmods.festiveseasons.core.TreeDecorations;
@@ -10,6 +11,7 @@ import java.util.function.Predicate;
 import net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadTransform;
 import net.fabricmc.fabric.api.util.TriState;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -29,34 +31,30 @@ import org.jspecify.annotations.Nullable;
  * vanilla's own ({@code FabricBlockStateModel#emitQuads}); runs only while a chunk section is
  * meshed (worker threads), never per frame.
  *
- * <p>Snow needs air above that sees the sky ({@link LevelTreeView#seesSky}): leaves under a roof,
- * under an overhang or under other leaves stay green. Two styles: a snow cap over the top that
- * hangs a little over the open sides, or "snowy leaves", where the top of the leaf itself looks
- * white (a white copy of the leaf's own pattern just above its top) with a short white fringe at
- * the top of its open sides.
+ * <p>Two snow styles. "Snow cap": a cap over the top that hangs a little over the open sides, only
+ * on leaves with air above where snow lands ({@link LevelTreeView#snowLands}: open to the sky, not
+ * a hot biome). "Snowy leaves", like Bedrock: the whole tree turns white, inner and lower leaves
+ * too, wherever nothing but leaves stands above ({@link LevelTreeView#snowReachesThroughTrees});
+ * every quad is repainted with a snowy copy of its own sprite ({@link SnowPaint}, fading to white
+ * as the days go by); it works for resource-pack and modded leaves too.
  *
- * <p>Cost per leaf of a rebuilt section: one block read above for the snow, then (only when it is
- * air) one sky light read there and four block reads for its sides; with decorated trees on, four
- * neighbour reads, and only for a leaf with an open side (lights and tinsel go by row, known once
- * the trunk is) a trunk walk of at most {@link TrunkResolver#MAX_STEPS} steps: measured under 1 µs
- * per walked leaf on real vanilla trees ({@code WholeTreeGameTest}, server block reads, an upper
- * bound). No allocation: the block cursor is per thread.
+ * <p>Cost per leaf of a rebuilt section: snowy leaves, one heightmap and one biome read; snow cap,
+ * one block read above, then (only when it is air) one sky light read there and four block reads
+ * for its sides; with decorated trees on, four neighbour reads, and only for a leaf with an open
+ * side (lights and tinsel go by row, known once the trunk is) a trunk walk of at most {@link
+ * TrunkResolver#MAX_STEPS} steps: measured under 1 µs per walked leaf on real vanilla trees ({@code
+ * WholeTreeGameTest}, server block reads, an upper bound). No allocation: the block cursor is per
+ * thread.
  *
  * <p>Overlay quads never share a plane with vanilla's or with each other (memory of the Redstone
- * Kit flicker): snowy-leaves top and fringe 1/64 outside the leaf, snow cap 1/32, lights 3/64,
- * tinsel 5/64 (over everything, as real tinsel is draped last).
+ * Kit flicker): snow cap 1/32, lights 3/64, tinsel 5/64 (over everything, as real tinsel is draped
+ * last).
  *
  * <p>Extra quads per decorated leaf: at most one per open side for the lights plus one per open
  * side on a tinsel row; the four sides together at most eight, an outer leaf usually one to three.
  */
 final class FestiveLeavesModel extends WrapperBlockStateModel {
   private static final float SNOW_DEPTH = -1.0F / 32.0F;
-
-  /** Snowy-leaves style: the white top and fringe sit this far outside the leaf's faces. */
-  private static final float SNOWY_LEAVES_DEPTH = -1.0F / 64.0F;
-
-  /** The fringe reaches up to the white top's plane, so the two meet at the edge. */
-  private static final float SNOWY_LEAVES_FRINGE_TOP = 1.0F - SNOWY_LEAVES_DEPTH;
 
   /**
    * Snow quads reach this far past the block edge on open sides, so the cap and the side strips
@@ -80,14 +78,18 @@ final class FestiveLeavesModel extends WrapperBlockStateModel {
   };
 
   private final FestiveSprites sprites;
-  private final FestiveSprites.SnowyLeafSprites snowyLeafSprites;
+
+  /** Paints vanilla's own quads with snow (snowy-leaves style); built once, no capture per call. */
+  private final QuadTransform paintSnow = this::paintSnow;
+
+  private final QuadTransform paintTops = this::paintTop;
+
   private final boolean decorable;
   private final int distance;
 
   FestiveLeavesModel(BlockStateModel wrapped, BlockState state, FestiveSprites sprites) {
     super(wrapped);
     this.sprites = sprites;
-    this.snowyLeafSprites = sprites.snowyLeaves(state.getBlock());
     this.distance = state.getValue(LeavesBlock.DISTANCE);
     this.decorable =
         !state.getValue(LeavesBlock.PERSISTENT) && distance < LeavesBlock.DECAY_DISTANCE;
@@ -101,24 +103,49 @@ final class FestiveLeavesModel extends WrapperBlockStateModel {
       BlockState state,
       RandomSource random,
       Predicate<@Nullable Direction> cullTest) {
-    wrapped.emitQuads(emitter, level, pos, state, random, cullTest);
     FestiveLook look = FestiveSeasonsState.look();
     if (!look.dressesLeaves()) {
+      wrapped.emitQuads(emitter, level, pos, state, random, cullTest);
       return;
     }
     LevelTreeView view = LevelTreeView.over(level);
     int x = pos.getX();
     int y = pos.getY();
     int z = pos.getZ();
-    // Cheapest first: the block read, then the sky light only for air.
-    if (look.snowyLeaves() && view.blockAt(x, y + 1, z).isAir() && view.seesSky(x, y + 1, z)) {
-      if (look.snowStyle() == SnowStyle.SNOWY_LEAVES) {
-        emitSnowyLeaves(emitter, view, x, y, z);
+    if (look.snowyLeaves()
+        && look.snowStyle() == SnowStyle.SNOWY_LEAVES
+        && SnowSettling.hasSnow(
+            view.snowReachesThroughTrees(x, y, z) || view.snowReachesGround(x, y + 1, z), pos)) {
+      // The second rule only runs under a roof: glass right on the leaves does not stop the snow.
+      // Like Bedrock: the whole tree white, inner leaves too; only a real roof keeps it green.
+      SnowPaint.at(level, pos, state);
+      emitter.pushTransform(paintSnow);
+      wrapped.emitQuads(emitter, level, pos, state, random, cullTest);
+      emitter.popTransform();
+      SnowPaint.done();
+    } else {
+      // Cheapest first: the block read, then the sky light only for air.
+      boolean cap =
+          look.snowyLeaves()
+              && view.blockAt(x, y + 1, z).isAir()
+              && view.snowLands(x, y + 1, z)
+              && SnowSettling.hasSnow(view.snowReachesGround(x, y + 1, z), pos);
+      if (cap && SnowySpriteSource.coverage() < 1.0F) {
+        // While the snow grows the top fades to white like the ground; the cap at full cover.
+        SnowPaint.at(level, pos, state);
+        emitter.pushTransform(paintTops);
+        wrapped.emitQuads(emitter, level, pos, state, random, cullTest);
+        emitter.popTransform();
+        SnowPaint.done();
       } else {
-        emitSnow(emitter, view, x, y, z);
+        wrapped.emitQuads(emitter, level, pos, state, random, cullTest);
+        if (cap) {
+          emitSnow(emitter, view, x, y, z);
+        }
       }
     }
-    if (look.decoratedTrees() && decorable) {
+    boolean spooky = look.halloween().spookyTrees();
+    if ((look.decoratedTrees() || spooky) && decorable) {
       // Cheapest first: the open sides, and the trunk walk only for a leaf with one (inner leaves
       // of a canopy never pay for it). Lights and tinsel go by row, known once the trunk is.
       int openSides = openSides(view, x, y, z);
@@ -126,13 +153,16 @@ final class FestiveLeavesModel extends WrapperBlockStateModel {
         return;
       }
       long trunk = TrunkResolver.resolve(view, x, y, z, distance);
-      if (!TreeDecorations.isDecorated(trunk, look.treePercent())) {
+      int percent = spooky ? look.halloween().treePercent() : look.treePercent();
+      if (!TreeDecorations.isDecorated(trunk, percent)) {
         return;
       }
-      if (TreeDecorations.hasLights(trunk, y)) {
-        emitLights(emitter, openSides, TreeDecorations.lightLayout(x, z));
+      if (!spooky && TreeDecorations.hasLights(trunk, y)) {
+        emitLights(emitter, openSides, sprites.lights(TreeDecorations.lightLayout(x, z)));
       }
-      if (look.tinsel() && TreeDecorations.hasTinsel(trunk, y)) {
+      if (spooky && TreeDecorations.hasTinsel(trunk, y)) {
+        emitCobwebs(emitter, x, y, z, openSides);
+      } else if (look.tinsel() && TreeDecorations.hasTinsel(trunk, y)) {
         emitTinsel(emitter, x, y, z, openSides, TreeDecorations.tinselColour(trunk, y));
       }
     }
@@ -182,21 +212,17 @@ final class FestiveLeavesModel extends WrapperBlockStateModel {
   }
 
   /**
-   * Snowy-leaves style: the leaf's own pattern in white just above its top (same UVs as vanilla's
-   * up face, u west to east and v north to south, so the white follows the leaf's cut-out holes),
-   * and a white fringe on the top rows of each open side.
+   * Snowy-leaves style, on vanilla's quads (and any a resource pack adds, such as bushy leaves):
+   * each takes the snowy copy of its own sprite ({@link SnowPaint#snow}); a quad without one stays
+   * as it is.
    */
-  private void emitSnowyLeaves(QuadEmitter emitter, LevelTreeView view, int x, int y, int z) {
-    overlay(emitter, Direction.UP, SNOWY_LEAVES_DEPTH, snowyLeafSprites.top(), WHITE);
-    emitter.emit();
-    for (Direction side : HORIZONTAL) {
-      if (view.blockAt(x + side.getStepX(), y, z + side.getStepZ()).isAir()) {
-        emitter.square(side, 0.0F, 0.0F, 1.0F, SNOWY_LEAVES_FRINGE_TOP, SNOWY_LEAVES_DEPTH);
-        // Whole sprite over the side (v 0 at the top), a hair taller than the face.
-        finish(emitter, snowyLeafSprites.side(), WHITE);
-        emitter.emit();
-      }
-    }
+  private boolean paintTop(MutableQuadView quad) {
+    return SnowPaint.snowTop(quad, sprites);
+  }
+
+  private boolean paintSnow(MutableQuadView quad) {
+    SnowPaint.snow(quad, sprites);
+    return true;
   }
 
   private static int bit(Direction side) {
@@ -228,7 +254,7 @@ final class FestiveLeavesModel extends WrapperBlockStateModel {
    * side's plane, {@link #LIGHTS_DEPTH} outside the block, so the wire turns the corner without a
    * gap; the whole sprite stretches over it (UVs stay 0..1).
    */
-  private void emitLights(QuadEmitter emitter, int openSides, int layout) {
+  private void emitLights(QuadEmitter emitter, int openSides, Material.Baked lights) {
     for (Direction side : HORIZONTAL) {
       if ((openSides & bit(side)) == 0) {
         continue;
@@ -241,7 +267,7 @@ final class FestiveLeavesModel extends WrapperBlockStateModel {
           1.0F + cornerReach(openSides, side.getCounterClockWise()),
           1.0F,
           LIGHTS_DEPTH);
-      finish(emitter, sprites.lights(layout), WHITE);
+      finish(emitter, lights, WHITE);
       emitter.emissive(true);
       emitter.ambientOcclusion(TriState.FALSE);
       emitter.animated(true);
@@ -266,6 +292,21 @@ final class FestiveLeavesModel extends WrapperBlockStateModel {
     }
   }
 
+  /**
+   * Halloween: a small web in a top corner ({@code leaf_cobweb_*}) on a few open sides of a tinsel
+   * row ({@link TreeDecorations#hasCobweb}), in the tinsel's plane: never both at once.
+   */
+  private void emitCobwebs(QuadEmitter emitter, int x, int y, int z, int openSides) {
+    for (Direction side : HORIZONTAL) {
+      if ((openSides & bit(side)) != 0
+          && TreeDecorations.hasCobweb(x, y, z, side.get3DDataValue())) {
+        int layout = FenceCobwebs.layout(x, y + side.get3DDataValue(), z);
+        overlay(emitter, side, TINSEL_DEPTH, sprites.leafCobweb(layout), WHITE);
+        emitter.emit();
+      }
+    }
+  }
+
   /** A full-face quad {@code depth} outside the block on {@code side}, cut out, tinted. */
   static void overlay(
       QuadEmitter emitter, Direction side, float depth, Material.Baked sprite, int colour) {
@@ -276,8 +317,7 @@ final class FestiveLeavesModel extends WrapperBlockStateModel {
   /** Whole sprite over the current square, cut out, tinted. */
   private static void finish(QuadEmitter emitter, Material.Baked sprite, int colour) {
     emitter.uvUnitSquare();
-    emitter.materialBake(sprite, MutableQuadView.BAKE_NORMALIZED);
+    SpriteBake.normalized(emitter, sprite, ChunkSectionLayer.CUTOUT);
     emitter.color(colour, colour, colour, colour);
-    emitter.chunkLayer(ChunkSectionLayer.CUTOUT);
   }
 }

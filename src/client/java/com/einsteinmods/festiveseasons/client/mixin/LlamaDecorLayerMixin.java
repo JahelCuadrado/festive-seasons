@@ -1,5 +1,6 @@
 package com.einsteinmods.festiveseasons.client.mixin;
 
+import com.einsteinmods.festiveseasons.client.entity.ReaperTrader;
 import com.einsteinmods.festiveseasons.client.entity.SantaTrader;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -31,6 +32,8 @@ abstract class LlamaDecorLayerMixin {
               opcode = Opcodes.GETSTATIC))
   private ResourceKey<EquipmentAsset> festiveseasons$reindeerHarness(
       ResourceKey<EquipmentAsset> original, @Local(argsOnly = true) LlamaRenderState state) {
-    return SantaTrader.isReindeer(state) ? SantaTrader.HARNESS : original;
+    return SantaTrader.isReindeer(state)
+        ? SantaTrader.HARNESS
+        : ReaperTrader.isDressed(state) ? ReaperTrader.BLANKET : original;
   }
 }

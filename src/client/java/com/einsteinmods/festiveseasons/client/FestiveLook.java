@@ -1,12 +1,13 @@
 package com.einsteinmods.festiveseasons.client;
 
 import com.einsteinmods.festiveseasons.config.FestiveSeasonsSettings;
-import com.einsteinmods.festiveseasons.core.BellFrequency;
+import com.einsteinmods.festiveseasons.core.Holiday;
 import com.einsteinmods.festiveseasons.core.SnowStyle;
+import org.jspecify.annotations.Nullable;
 
 /**
- * What is shown right now: the settings with the season applied. Immutable, read once per use from
- * {@link FestiveSeasonsState#look()} by meshing threads, renderers and the client tick.
+ * What is shown right now: the settings with today's holiday applied. Immutable, read once per use
+ * from {@link FestiveSeasonsState#look()} by meshing threads, renderers and the client tick.
  */
 public record FestiveLook(
     boolean snowyLeaves,
@@ -16,8 +17,6 @@ public record FestiveLook(
     boolean scarves,
     boolean festiveChests,
     boolean coldColours,
-    boolean sleighBells,
-    BellFrequency bellFrequency,
     boolean frostedGlass,
     boolean snowGolems,
     boolean santaHats,
@@ -34,44 +33,51 @@ public record FestiveLook(
     boolean northernLights,
     boolean santaSleigh,
     boolean christmasMenu,
-    boolean musicBox,
     boolean tinsel,
-    SnowStyle snowStyle) {
+    boolean sleighBells,
+    SnowStyle snowStyle,
+    HalloweenLook halloween) {
 
-  /** Out of season: everything vanilla. */
-  public static final FestiveLook VANILLA =
-      new FestiveLook(
-          false,
-          false,
-          0,
-          false,
-          false,
-          false,
-          false,
-          false,
-          BellFrequency.NORMAL,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          SnowStyle.CAP);
+  /** No holiday: everything vanilla. */
+  public static final FestiveLook VANILLA = vanillaWith(HalloweenLook.OFF);
 
-  static FestiveLook of(FestiveSeasonsSettings settings, boolean inSeason) {
-    if (!inSeason) {
+  /** Every Christmas field off, as in {@link #VANILLA}, with {@code halloween} on top. */
+  private static FestiveLook vanillaWith(HalloweenLook halloween) {
+    return new FestiveLook(
+        false,
+        false,
+        0,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        SnowStyle.CAP,
+        halloween);
+  }
+
+  static FestiveLook of(FestiveSeasonsSettings settings, @Nullable Holiday holiday) {
+    if (holiday == Holiday.HALLOWEEN) {
+      return vanillaWith(HalloweenLook.of(settings));
+    }
+    if (holiday != Holiday.CHRISTMAS) {
       return VANILLA;
     }
     return new FestiveLook(
@@ -82,8 +88,6 @@ public record FestiveLook(
         settings.showsScarves(),
         settings.showsFestiveChests(),
         settings.showsColdColours(),
-        settings.playsSleighBells(),
-        settings.bellFrequencyOrDefault(),
         settings.showsFrostedGlass(),
         settings.showsSnowGolems(),
         settings.showsSantaHats(),
@@ -100,14 +104,24 @@ public record FestiveLook(
         settings.showsNorthernLights(),
         settings.showsSantaSleigh(),
         settings.showsChristmasMenu(),
-        settings.playsMusicBox(),
         settings.showsTinsel(),
-        settings.snowStyleOrDefault());
+        settings.playsSleighBells(),
+        settings.snowStyleOrDefault(),
+        HalloweenLook.OFF);
+  }
+
+  /**
+   * True when this look paints blocks with the snowy texture copies ({@code SnowySpriteSource}),
+   * which are only built while it does (user, 2026-12-22: no load time or video memory spent on
+   * them outside Christmas).
+   */
+  public boolean usesSnowyCopies() {
+    return snowyRoofs || snowyLeaves;
   }
 
   /** True when the leaves wrapper adds anything. */
   public boolean dressesLeaves() {
-    return snowyLeaves || decoratedTrees;
+    return snowyLeaves || decoratedTrees || halloween.spookyTrees();
   }
 
   /** True when chunk meshes built under {@code other} differ from meshes built under this look. */
@@ -123,6 +137,7 @@ public record FestiveLook(
         || snowyRoofs != other.snowyRoofs
         || garlands != other.garlands
         || christmasFood != other.christmasFood
-        || poinsettias != other.poinsettias;
+        || poinsettias != other.poinsettias
+        || halloween.meshesDifferFrom(other.halloween);
   }
 }

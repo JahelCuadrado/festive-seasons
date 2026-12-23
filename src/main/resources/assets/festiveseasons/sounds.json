@@ -1,19 +1,20 @@
 {
-  "ambient.sleigh_bells": {
-    "category": "ambient",
-    "subtitle": "subtitles.festiveseasons.ambient.sleigh_bells",
+  "ambient.wolf_howl": {
+    "subtitle": "subtitles.festiveseasons.ambient.wolf_howl",
+    "sounds": [{ "name": "festiveseasons:ambient/wolf_howl", "volume": 0.1 }]
+  },
+  "ambient.crow_caw": {
+    "subtitle": "subtitles.festiveseasons.ambient.crow_caw",
     "sounds": [
-      "festiveseasons:ambient/sleigh_bells_1",
-      "festiveseasons:ambient/sleigh_bells_2",
-      "festiveseasons:ambient/sleigh_bells_3"
+      { "name": "festiveseasons:ambient/crow_caw_1", "volume": 0.16 },
+      { "name": "festiveseasons:ambient/crow_caw_2", "volume": 0.16 }
     ]
   },
-  "ambient.music_box": {
-    "category": "ambient",
-    "subtitle": "subtitles.festiveseasons.ambient.music_box",
+  "ambient.sleigh_bells": {
+    "subtitle": "subtitles.festiveseasons.ambient.sleigh_bells",
     "sounds": [
-      "festiveseasons:ambient/music_box_1",
-      "festiveseasons:ambient/music_box_2"
+      { "name": "festiveseasons:ambient/sleigh_bells_1", "volume": 0.09 },
+      { "name": "festiveseasons:ambient/sleigh_bells_2", "volume": 0.09 }
     ]
   }
 }

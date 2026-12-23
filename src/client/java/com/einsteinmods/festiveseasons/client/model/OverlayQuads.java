@@ -15,7 +15,45 @@ import net.minecraft.core.Direction;
 final class OverlayQuads {
   private static final int WHITE = -1;
 
+  /** Slack for float positions read back from baked quads. */
+  private static final float EPSILON = 1.0E-4F;
+
   private OverlayQuads() {}
+
+  /**
+   * True when {@code quad} lies in the block's outer plane on {@code face} with every vertex inside
+   * the block: a plain cube face, whose UVs can be set from its position and stay in 0..1. False
+   * for anything a resource pack or mod adds past or inside the cube (bushy leaves, tufts): those
+   * must be left alone, or {@code materialBake} reads outside the sprite and the chunk mesh throws.
+   * Allocation-free.
+   */
+  static boolean isCubeFace(MutableQuadView quad, Direction face) {
+    for (int vertex = 0; vertex < 4; vertex++) {
+      float x = quad.x(vertex);
+      float y = quad.y(vertex);
+      float z = quad.z(vertex);
+      if (!inBlock(x) || !inBlock(y) || !inBlock(z)) {
+        return false;
+      }
+      float plane =
+          switch (face) {
+            case UP -> y - 1.0F;
+            case DOWN -> y;
+            case NORTH -> z;
+            case SOUTH -> z - 1.0F;
+            case WEST -> x;
+            case EAST -> x - 1.0F;
+          };
+      if (Math.abs(plane) > EPSILON) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private static boolean inBlock(float value) {
+    return value >= -EPSILON && value <= 1.0F + EPSILON;
+  }
 
   /**
    * A square on {@code side} ({@link MutableQuadView#square}) showing the sprite part {@code u0,
@@ -55,8 +93,7 @@ final class OverlayQuads {
   }
 
   static void finish(QuadEmitter emitter, Material.Baked sprite) {
-    emitter.materialBake(sprite, MutableQuadView.BAKE_NORMALIZED);
+    SpriteBake.normalized(emitter, sprite, ChunkSectionLayer.CUTOUT);
     emitter.color(WHITE, WHITE, WHITE, WHITE);
-    emitter.chunkLayer(ChunkSectionLayer.CUTOUT);
   }
 }

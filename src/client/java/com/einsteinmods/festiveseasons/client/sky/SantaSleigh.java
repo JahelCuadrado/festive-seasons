@@ -1,6 +1,7 @@
 package com.einsteinmods.festiveseasons.client.sky;
 
 import com.einsteinmods.festiveseasons.FestiveSeasons;
+import com.einsteinmods.festiveseasons.client.FestiveLook;
 import com.einsteinmods.festiveseasons.client.FestiveSeasonsState;
 import com.einsteinmods.festiveseasons.core.SantaFlight;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -33,11 +34,13 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Santa's sleigh and four reindeer, a black silhouette with a glowing red nose, crossing in front
- * of the moon on some nights ({@link SantaFlight} picks when). Drawn by {@code SkyRendererMixin}
- * right after vanilla's sun, moon and stars ({@code SkyRenderer#renderSunMoonAndStars}), in the
- * moon's own frame: vanilla's {@code renderMoon} rotates Y -90 degrees, then X by the moon angle,
- * and draws a textured quad 100 blocks out; the sleigh uses the same transform plus a sideways
- * swing across the moon's path, so at mid-crossing it is centred on the moon.
+ * of the moon on some nights ({@link SantaFlight} picks when). At Halloween the same flight shows a
+ * witch on her broom with three bats instead ({@link #WITCH_TEXTURE}, same frame layout). Drawn by
+ * {@code SkyRendererMixin} right after vanilla's sun, moon and stars ({@code
+ * SkyRenderer#renderSunMoonAndStars}), in the moon's own frame: vanilla's {@code renderMoon}
+ * rotates Y -90 degrees, then X by the moon angle, and draws a textured quad 100 blocks out; the
+ * sleigh uses the same transform plus a sideways swing across the moon's path, so at mid-crossing
+ * it is centred on the moon.
  *
  * <p>Per client tick: a settings read and, while on, one clock lookup and a few integer operations.
  * Per frame outside a crossing: one int compare and return (no allocation). During a crossing (12
@@ -47,6 +50,10 @@ import org.jspecify.annotations.Nullable;
 public final class SantaSleigh {
   private static final Identifier TEXTURE =
       FestiveSeasons.id("textures/environment/santa_sleigh.png");
+
+  /** {@code sky_witch()}: the sleigh's frame size and leg-frame count, so one mesh draws both. */
+  private static final Identifier WITCH_TEXTURE =
+      FestiveSeasons.id("textures/environment/halloween_witch.png");
 
   /** Vanilla's moon: 100 blocks out, its quad 20 blocks to each side ({@code renderMoon}). */
   private static final float SKY_DISTANCE = 100.0F;
@@ -112,7 +119,10 @@ public final class SantaSleigh {
   /** Client tick: reads the day clock and works out whether, and how far, the sleigh is flying. */
   public static void tick(Minecraft minecraft) {
     ClientLevel level = minecraft.level;
-    if (level == null || !FestiveSeasonsState.look().santaSleigh()) {
+    FestiveLook look = FestiveSeasonsState.look();
+    Identifier flier =
+        look.santaSleigh() ? TEXTURE : look.halloween().witchFlight() ? WITCH_TEXTURE : null;
+    if (level == null || flier == null) {
       ticksIntoFlight = SantaFlight.NOT_FLYING;
       return;
     }
@@ -128,8 +138,13 @@ public final class SantaSleigh {
       // Loaded here, never in render: a first load uploads the image, which is not allowed while
       // the sky render pass is open. Fetched each tick of a crossing (one map lookup), so a
       // resource reload never leaves a stale texture behind.
-      texture = minecraft.getTextureManager().getTexture(TEXTURE);
+      texture = minecraft.getTextureManager().getTexture(flier);
     }
+  }
+
+  /** Whether the sleigh (at Halloween, the witch) is crossing the sky right now. */
+  public static boolean isFlying() {
+    return ticksIntoFlight >= 0;
   }
 
   /**

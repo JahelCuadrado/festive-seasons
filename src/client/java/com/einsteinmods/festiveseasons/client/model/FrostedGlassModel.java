@@ -5,12 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel;
-import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
-import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -33,20 +31,18 @@ import org.jspecify.annotations.Nullable;
  * centre post and one arm per connection, as vanilla's {@code glass_pane_post}/{@code _side}
  * models), worked out once per state when the model is baked.
  *
- * <p>Strips never share a plane with the glass, the neighbour's frost or each other: strips along
- * the top and bottom edge sit 1/64 out of the face, strips along the left and right edge 2/64 (they
- * overlap at the corners); a neighbouring glass of another kind puts its own strips on the other
- * side of the shared face.
+ * <p>The frost lies exactly in the glass, not in front of it (user, 2026-12-22: strips 1/64 out
+ * slid over the glass as you walked and read as a second layer). Each strip is a quad with the very
+ * same corners, in the same order, as the vanilla quad it lies on ({@code FaceBakery}'s vertex
+ * order is {@code square}'s), so both get the same depth in every pixel and the later one wins: no
+ * flicker, the way vanilla lays the grass block's coloured side over its dirt.
  *
  * <p>Cost per glass block of a rebuilt section: up to six neighbour reads for the visible faces and
  * four per visible face for its edges; no allocation.
  */
 final class FrostedGlassModel extends WrapperBlockStateModel {
-  /** Out of the face, strips along the top and bottom edges. */
-  private static final float ACROSS_OFFSET = 1.0F / 64.0F;
-
-  /** Out of the face, strips along the left and right edges (one step further: corner overlap). */
-  private static final float ALONG_OFFSET = 2.0F / 64.0F;
+  /** Marks frost quads, so the snow wrapper outside leaves them alone ({@link SnowyFaceModel}). */
+  static final int FROST_TAG = 0xF057;
 
   /** A pane is 2/16 thick, centred: its wide faces sit this far in from the block boundary. */
   private static final float PANE_INSET = 7.0F / 16.0F;
@@ -132,7 +128,7 @@ final class FrostedGlassModel extends WrapperBlockStateModel {
       RandomSource random,
       Predicate<@Nullable Direction> cullTest) {
     wrapped.emitQuads(emitter, level, pos, state, random, cullTest);
-    if (!FestiveSeasonsState.look().frostedGlass()) {
+    if (!FestiveSeasonsState.look().frostedGlass() || !LevelTreeView.snowyDimension()) {
       return;
     }
     LevelTreeView view = LevelTreeView.over(level);
@@ -186,17 +182,17 @@ final class FrostedGlassModel extends WrapperBlockStateModel {
     Direction up = up(face);
     Direction leftward = leftward(face);
     if (!sameBlock(view, block, x, y, z, up.getOpposite())) {
-      strip(emitter, face, left, right, inset - ACROSS_OFFSET, BOTTOM);
+      strip(emitter, face, left, right, inset, BOTTOM);
     }
     if (!sameBlock(view, block, x, y, z, up)) {
-      strip(emitter, face, left, right, inset - ACROSS_OFFSET, TOP);
+      strip(emitter, face, left, right, inset, TOP);
     }
     // Side edges only where the face reaches the block boundary (a pane arm, a full face).
     if (left == 0.0F && !sameBlock(view, block, x, y, z, leftward)) {
-      strip(emitter, face, left, right, inset - ALONG_OFFSET, LEFT);
+      strip(emitter, face, left, right, inset, LEFT);
     }
     if (right == 1.0F && !sameBlock(view, block, x, y, z, leftward.getOpposite())) {
-      strip(emitter, face, left, right, inset - ALONG_OFFSET, RIGHT);
+      strip(emitter, face, left, right, inset, RIGHT);
     }
   }
 
@@ -242,10 +238,10 @@ final class FrostedGlassModel extends WrapperBlockStateModel {
     stripUv(emitter, 1, left, 0.0F, edge);
     stripUv(emitter, 2, right, 0.0F, edge);
     stripUv(emitter, 3, right, 1.0F, edge);
-    Material.Baked sprite = sprites.frostEdge();
-    emitter.materialBake(sprite, MutableQuadView.BAKE_NORMALIZED);
+    // Never materialBake at mesh time: it reads atlas pixels that a reload may have freed.
+    SpriteBake.normalized(emitter, sprites.frostEdge(), ChunkSectionLayer.CUTOUT);
     emitter.color(WHITE, WHITE, WHITE, WHITE);
-    emitter.chunkLayer(ChunkSectionLayer.CUTOUT);
+    emitter.tag(FROST_TAG);
     emitter.emit();
   }
 

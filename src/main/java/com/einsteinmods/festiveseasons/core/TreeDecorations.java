@@ -25,6 +25,10 @@ public final class TreeDecorations {
   private static final int TINSEL_COLOUR_SALT = 0x19E46B2D;
   private static final int TINSEL_STEP_SALT = 0x62B83F05;
   private static final int TINSEL_SPARKLE_SALT = 0x5E0C9A71;
+  private static final int COBWEB_SALT = 0x3C0BEB2F;
+
+  /** At Halloween, one open side in this many of a tinsel row shows a cobweb instead. */
+  private static final int COBWEB_ONE_IN = 2;
 
   /**
    * Every second leaf row of a decorated tree carries a swag and the rows between them a ring of
@@ -90,6 +94,14 @@ public final class TreeDecorations {
   /** Sparkle layout in {@code [1, TINSEL_LAYOUTS]} of the tinsel on one leaf side. */
   public static int tinselLayout(int x, int y, int z, int sideIndex) {
     return Hashing.below(Hashing.mix(x, y, z, TINSEL_SPARKLE_SALT + sideIndex), TINSEL_LAYOUTS) + 1;
+  }
+
+  /**
+   * At Halloween, true when the open {@code sideIndex} side of the leaf at {@code x, y, z} in a
+   * tinsel row ({@link #hasTinsel}) shows a cobweb: a few sides, not a full ring.
+   */
+  public static boolean hasCobweb(int x, int y, int z, int sideIndex) {
+    return Hashing.below(Hashing.mix(x, y, z, COBWEB_SALT + sideIndex), COBWEB_ONE_IN) == 0;
   }
 
   private static int treeHash(long trunkColumn, int salt) {

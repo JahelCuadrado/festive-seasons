@@ -1,6 +1,8 @@
 package com.einsteinmods.festiveseasons.client.mixin;
 
 import com.einsteinmods.festiveseasons.client.entity.ChristmasSweaters;
+import com.einsteinmods.festiveseasons.client.entity.Costume;
+import com.einsteinmods.festiveseasons.client.entity.HalloweenCostumes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -17,7 +19,9 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
  * texture, ..., -1, 2)}, the second call) and the level badge (third call). For an adult villager
  * wearing a sweater ({@link ChristmasSweaters#dressesVillager}) the second call gets the sweater
  * texture of that profession instead; the badge, the biome clothes, the order and the hat metadata
- * stay vanilla. Zombie villagers and babies are untouched. Allocation-free.
+ * stay vanilla. At Halloween the same call gets the profession's costume instead ({@link
+ * HalloweenCostumes#costumeOf}); the two looks never show together. Zombie villagers and babies are
+ * untouched. Allocation-free.
  */
 @Mixin(VillagerProfessionLayer.class)
 abstract class VillagerProfessionLayerMixin {
@@ -40,8 +44,10 @@ abstract class VillagerProfessionLayerMixin {
       LivingEntityRenderState state,
       int color,
       int order) {
-    return ChristmasSweaters.dressesVillager(state)
-        ? ChristmasSweaters.professionSweater(state)
-        : texture;
+    if (ChristmasSweaters.dressesVillager(state)) {
+      return ChristmasSweaters.professionSweater(state);
+    }
+    Costume costume = HalloweenCostumes.costumeOf(state);
+    return costume != null ? costume.clothes() : texture;
   }
 }

@@ -55,6 +55,11 @@ public final class GoatReindeerLayer extends RenderLayer<GoatRenderState, GoatMo
   private static final float ANTLER_DROP = 6.5F;
   private static final float HORN_Z = -9.0F;
 
+  /** Where the antler plane is painted: GOAT_ANTLER_UV in make_textures.py (collar at 16,0). */
+  private static final int ANTLER_U = 32;
+
+  private static final int ANTLER_V = 16;
+
   /** The face box's pose inside the head, copied from {@code GoatModel#createBodyLayer}. */
   private static final PartPose FACE_POSE =
       PartPose.offsetAndRotation(0.0F, -8.0F, -8.0F, 0.9599F, 0.0F, 0.0F);
@@ -81,9 +86,16 @@ public final class GoatReindeerLayer extends RenderLayer<GoatRenderState, GoatMo
 
   private static Model.Simple antler(float side) {
     MeshDefinition mesh = new MeshDefinition();
-    CubeListBuilder antler = CubeListBuilder.create().texOffs(0, 0);
-    ReindeerLayer.addAntler(antler, side, HEAD_MIDDLE_X, ANTLER_INWARD, ANTLER_DROP, HORN_Z);
-    mesh.getRoot().addOrReplaceChild("antler", antler, PartPose.ZERO);
+    ReindeerLayer.addAntler(
+        mesh.getRoot(),
+        "antler",
+        side,
+        HEAD_MIDDLE_X,
+        ANTLER_INWARD,
+        ANTLER_DROP,
+        HORN_Z,
+        ANTLER_U,
+        ANTLER_V);
     return new Model.Simple(
         LayerDefinition.create(mesh, TEXTURE_WIDTH, TEXTURE_HEIGHT).bakeRoot(),
         RenderTypes::entityCutout);

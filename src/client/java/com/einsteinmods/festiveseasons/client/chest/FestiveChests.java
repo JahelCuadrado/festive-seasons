@@ -13,10 +13,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.ChestType;
 
 /**
- * Christmas chests in several wrappings: vanilla's own Christmas chest plus the mod's. Each chest
- * picks one from its position; both halves of a double chest pick from the same pair, so they
- * always match. Called once per chest per frame from {@code ChestRenderer#submit}: two packed-long
- * offsets and one hash, no allocation.
+ * Christmas chests in several wrappings (vanilla's own Christmas chest plus the mod's) and
+ * Halloween's coffin. Each Christmas chest picks one from its position; both halves of a double
+ * chest pick from the same pair, so they always match. Called once per chest per frame from {@code
+ * ChestRenderer#submit}: two packed-long offsets and one hash, no allocation.
  */
 public final class FestiveChests {
   private static final List<MultiblockChestResources<SpriteId>> WRAPPINGS =
@@ -35,6 +35,8 @@ public final class FestiveChests {
           wrapping("festive_navy"),
           wrapping("festive_lime"));
 
+  private static final MultiblockChestResources<SpriteId> COFFIN = wrapping("halloween_coffin");
+
   private FestiveChests() {}
 
   /** True when chests should use their Christmas look ({@code ChestRenderer#xmasTextures}). */
@@ -42,9 +44,16 @@ public final class FestiveChests {
     return vanillaChristmas || FestiveSeasonsState.look().festiveChests();
   }
 
-  /** The sprite for a chest: a festive wrapping for Christmas chests, vanilla's otherwise. */
+  /**
+   * The sprite for a chest: a festive wrapping for Christmas chests, a coffin for plain ones at
+   * Halloween, vanilla's otherwise. Trapped chests keep their own look, to be told apart.
+   */
   public static SpriteId sprite(
       ChestRenderState.ChestMaterialType material, ChestType type, ChestRenderState state) {
+    if (material == ChestRenderState.ChestMaterialType.REGULAR
+        && FestiveSeasonsState.look().halloween().coffinChests()) {
+      return COFFIN.select(type);
+    }
     if (material != ChestRenderState.ChestMaterialType.CHRISTMAS
         || !FestiveSeasonsState.look().festiveChests()) {
       return Sheets.chooseSprite(material, type);

@@ -38,7 +38,6 @@ class FestiveSeasonsSettingsFileTest {
             .load();
 
     assertFalse(settings.showsGarlands());
-    assertFalse(settings.playsMusicBox());
     assertTrue(settings.showsSnowyLeaves());
     assertFalse(settings.showsTinsel());
   }
@@ -50,23 +49,21 @@ class FestiveSeasonsSettingsFileTest {
     assertTrue(load("{\"schemaVersion\": 1, \"tinsel\": true}").showsTinsel());
   }
 
-  /** Files written before the snow style existed get snowy leaves; the bells now start off. */
+  /** Files written before the snow style existed get snowy leaves. */
   @Test
   void olderFileTakesTheNewDefaults() throws IOException {
     FestiveSeasonsSettings settings = load("{\"schemaVersion\": 1, \"tinsel\": false}");
 
     assertEquals(SnowStyle.SNOWY_LEAVES, settings.snowStyleOrDefault());
-    assertFalse(settings.playsSleighBells());
     assertFalse(settings.showsTinsel());
   }
 
   @Test
-  void chosenSnowStyleAndBellsAreKept() throws IOException {
+  void chosenSnowStyleIsKeptPastTheRemovedBells() throws IOException {
     FestiveSeasonsSettings settings =
         load("{\"schemaVersion\": 1, \"snowStyle\": \"CAP\", \"sleighBells\": true}");
 
     assertEquals(SnowStyle.CAP, settings.snowStyleOrDefault());
-    assertTrue(settings.playsSleighBells());
   }
 
   private FestiveSeasonsSettings load(String json) throws IOException {

@@ -1,6 +1,7 @@
 package com.einsteinmods.festiveseasons.client.model;
 
 import com.einsteinmods.festiveseasons.client.FestiveSeasonsState;
+import com.einsteinmods.festiveseasons.core.FenceGarland;
 import com.einsteinmods.festiveseasons.core.TreeDecorations;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +13,7 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,8 +25,9 @@ import org.jspecify.annotations.Nullable;
  * Strings of twinkling Christmas lights (the tree lights' bulbs and timing, see {@code garland()}
  * in {@code tools/make_textures.py}) along the top rail of fences and under the open front edge of
  * straight stairs. Where the strips go depends only on the state, so it is worked out once at bake
- * time; meshing reads one or two neighbours per strip (a strip shows only over air) and emits at
- * most four glowing quads per fence, one per stairs.
+ * time. A fence's strips hang inside its own block, so they never depend on the neighbours (no
+ * block read, at most eight glowing quads, two on a straight fence); a stairs' strip hangs outside
+ * and shows only over air (two block reads, one quad).
  *
  * <p>Planes, never coplanar with vanilla's or the roof snow ({@code SnowyTopModel}: 1/32 out): a
  * fence garland hangs 1/16 in front of the post (5/16 from the block side, the post's snow drip is
@@ -37,14 +40,11 @@ final class GarlandModel extends WrapperBlockStateModel {
   /** The garland sprites show their top six rows (the wire and the bulbs). */
   private static final float STRIP_HEIGHT = 6.0F * PIXEL;
 
-  private static final float FENCE_DEPTH = 5.0F * PIXEL;
   private static final float FENCE_TOP = 15.0F * PIXEL;
   private static final float STAIRS_DEPTH = -3.0F / 64.0F;
 
   /** A bottom stairs' strip ends at the top of its 8-pixel step: 2 to 8 pixels up. */
   private static final float STAIRS_LOW_BOTTOM = 2.0F * PIXEL;
-
-  private static final float HALF = 0.5F;
 
   private final FestiveSprites sprites;
 
@@ -54,7 +54,7 @@ final class GarlandModel extends WrapperBlockStateModel {
   /** Per strip: left, right, bottom, depth ({@code MutableQuadView#square}). */
   private final float[] shapes;
 
-  /** Per strip: the block below the open side must be air too (stairs eaves). */
+  /** Per strip: outside the block, so the open side and the block below it must be air (stairs). */
   private final boolean[] overhangs;
 
   private GarlandModel(
@@ -97,48 +97,38 @@ final class GarlandModel extends WrapperBlockStateModel {
     return new GarlandModel(model, sprites, sides.toArray(Direction[]::new), packed, below);
   }
 
-  /**
-   * One strip on each side of each line of arms: both arms of a line make one strip across the
-   * block, a single arm half of one from the post's centre (vanilla {@code fence_side}: rails at x
-   * 7-9, the post at 6-10).
-   */
+  /** The strings on both sides of each line of arms ({@link FenceGarland}). */
   private static void fenceStrips(
       BlockState state, List<Direction> sides, List<float[]> shapes, List<Boolean> overhangs) {
-    boolean west = state.getValue(FenceBlock.WEST);
-    boolean east = state.getValue(FenceBlock.EAST);
-    if (west || east) {
-      float minX = west ? 0.0F : HALF;
-      float maxX = east ? 1.0F : HALF;
-      // Square coordinates run from the clockwise neighbour: north faces start at the east.
-      add(
-          sides,
-          shapes,
-          overhangs,
-          Direction.NORTH,
-          1.0F - maxX,
-          1.0F - minX,
-          bottom(),
-          FENCE_DEPTH,
-          false);
-      add(sides, shapes, overhangs, Direction.SOUTH, minX, maxX, bottom(), FENCE_DEPTH, false);
+    for (Direction side : Direction.Plane.HORIZONTAL) {
+      boolean alongX = side.getAxis() == Direction.Axis.Z;
+      float[] pieces =
+          FenceGarland.pieces(
+              hasArm(state, alongX ? Direction.WEST : Direction.NORTH),
+              hasArm(state, alongX ? Direction.EAST : Direction.SOUTH),
+              hasArm(state, side),
+              hasArm(state, side.getOpposite()));
+      // Square coordinates run from the clockwise neighbour: north and east faces run backwards.
+      boolean backwards = side == Direction.NORTH || side == Direction.EAST;
+      for (int index = 0; index < pieces.length; index += 2) {
+        float from = pieces[index];
+        float to = pieces[index + 1];
+        add(
+            sides,
+            shapes,
+            overhangs,
+            side,
+            backwards ? 1.0F - to : from,
+            backwards ? 1.0F - from : to,
+            bottom(),
+            FenceGarland.DEPTH,
+            false);
+      }
     }
-    boolean north = state.getValue(FenceBlock.NORTH);
-    boolean south = state.getValue(FenceBlock.SOUTH);
-    if (north || south) {
-      float minZ = north ? 0.0F : HALF;
-      float maxZ = south ? 1.0F : HALF;
-      add(sides, shapes, overhangs, Direction.WEST, minZ, maxZ, bottom(), FENCE_DEPTH, false);
-      add(
-          sides,
-          shapes,
-          overhangs,
-          Direction.EAST,
-          1.0F - maxZ,
-          1.0F - minZ,
-          bottom(),
-          FENCE_DEPTH,
-          false);
-    }
+  }
+
+  private static boolean hasArm(BlockState state, Direction side) {
+    return state.getValue(CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(side));
   }
 
   private static float bottom() {
@@ -181,8 +171,9 @@ final class GarlandModel extends WrapperBlockStateModel {
       Direction side = sides[index];
       int nextX = x + side.getStepX();
       int nextZ = z + side.getStepZ();
-      if (!view.blockAt(nextX, y, nextZ).isAir()
-          || (overhangs[index] && !view.blockAt(nextX, y - 1, nextZ).isAir())) {
+      if (overhangs[index]
+          && !(view.blockAt(nextX, y, nextZ).isAir()
+              && view.blockAt(nextX, y - 1, nextZ).isAir())) {
         continue;
       }
       int base = index * 4;

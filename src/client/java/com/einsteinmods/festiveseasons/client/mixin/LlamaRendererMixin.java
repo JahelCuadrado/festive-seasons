@@ -1,5 +1,6 @@
 package com.einsteinmods.festiveseasons.client.mixin;
 
+import com.einsteinmods.festiveseasons.client.entity.ReaperTrader;
 import com.einsteinmods.festiveseasons.client.entity.ReindeerRenderState;
 import com.einsteinmods.festiveseasons.client.entity.SantaTrader;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -26,7 +27,9 @@ abstract class LlamaRendererMixin {
       at = @At("RETURN"))
   private Identifier festiveseasons$reindeerSkin(
       Identifier original, @Local(argsOnly = true) LlamaRenderState state) {
-    return SantaTrader.isReindeer(state) ? SantaTrader.REINDEER : original;
+    return SantaTrader.isReindeer(state)
+        ? SantaTrader.REINDEER
+        : ReaperTrader.isDressed(state) ? ReaperTrader.LLAMA : original;
   }
 
   @ModifyExpressionValue(

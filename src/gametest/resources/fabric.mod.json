@@ -9,7 +9,11 @@
       "com.einsteinmods.festiveseasons.gametest.WholeTreeGameTest"
     ],
     "fabric-client-gametest": [
-      "com.einsteinmods.festiveseasons.gametest.ShowcaseClientGameTest"
+      "com.einsteinmods.festiveseasons.gametest.CloseUpsClientGameTest",
+      "com.einsteinmods.festiveseasons.gametest.DemoGifsClientGameTest",
+      "com.einsteinmods.festiveseasons.gametest.HalloweenHomesClientGameTest",
+      "com.einsteinmods.festiveseasons.gametest.ShowcaseClientGameTest",
+      "com.einsteinmods.festiveseasons.gametest.SnowRampClientGameTest"
     ]
   },
   "depends": {

@@ -12,9 +12,10 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The item model of a cookie, pumpkin pie, cake or poppy, drawn as its Christmas version while the
- * setting is on. One volatile read per update of these items only; the delegate adds its own
- * identity to the render state, so cached GUI icons follow the switch at once.
+ * The item model of a cookie, pumpkin pie, cake or poppy, drawn as its festive version while the
+ * setting is on (one wrapper per version: a cookie has a Christmas and a Halloween one). One
+ * volatile read per update of these items only; the delegate adds its own identity to the render
+ * state, so cached GUI icons follow the switch at once.
  */
 final class FestiveItemModel extends WrapperBakedItemModel {
   private final ItemModel festive;
