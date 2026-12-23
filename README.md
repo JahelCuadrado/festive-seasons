@@ -1,47 +1,119 @@
 # Festive Seasons
 
-Dresses your world up for the holidays: Christmas and Halloween.
+<img src="https://cdn.modrinth.com/data/cached_images/15ac844c4f8e061a97f8a44bf313552a886f02af.png" alt="Vanilla Friendly: no new blocks or items, same vanilla mechanics, just visuals and quality of life" width="720">
 
-Turn your world into a Christmas one without a single new block or item. From 1 December snow
-starts to settle on everything out in the open: the ground, rooftops, fences, bushes and the
-leaves of trees. Each day there is a little more, and by the 15th the world is white, with a snowy
-edge hanging over the sides of every block. With Distant Horizons the far-off ground and forests
-lighten too, to about half as white. Here and there a whole tree is dressed from top to bottom with rings of little
-lights that blink like a real Christmas tree and glow at night (sparkling swags of tinsel can be
-added in the settings).
+<img src="docs/media/title-christmas.png" alt="Christmas: 1 December to 6 January" width="720">
 
-Every door gets a holly wreath and chests look like wrapped presents. Frost gathers along the
-edges of windows, strings of twinkling lights run along fences and roof edges, and torches and
-lanterns glow a warmer, cosier orange.
+<img src="docs/media/before-after-village.webp" alt="The same village before and after 15 December" width="100%">
 
-Snow golems become real snowmen with a carrot nose, a woolly hat and a scarf, and villagers put on
-Santa hats. The wandering trader turns up as Santa Claus, his llamas as reindeer with curved
-antlers, a red harness with gold bells and, on one of them, a glowing red nose. Goats become
-reindeer too. Iron golems wear a knitted scarf, and your dogs and cats wear one in the colour of
-their collar. White sheep and creepers wear ugly knitted Christmas sweaters, and every villager
-wears one in the colours of its trade with its symbol knitted on (a fish for the fisherman, a book
-for the librarian, a sword for the weaponsmith...). Zombies and skeletons put on Santa hats, and
-horses, donkeys and mules jingle along with a collar of little gold bells.
+**The same village before and after 15 December**
 
-Cookies become gingerbread men, pumpkin pies Christmas puddings, cakes chocolate yule logs and
-poppies red poinsettias. Now and then sleigh bells jingle softly in the distance. On snowy nights northern lights ripple across the sky, on some nights
-Santa's sleigh and his reindeer fly across the moon, and snow falls over the title screen with
-festive splash texts.
+<br>
 
-At Halloween, carved pumpkins show different faces, old cobwebs hang from some fences and trees, and
-villagers dress up in costumes, from wizards and pirates to mummies, werewolves and black cats. Some
-monsters and every iron golem wear a pumpkin, and some zombies and skeletons a joke knife through
-the head. Chests turn into coffins, doors
-get wreaths of dry leaves, tamed wolves wear skeleton
-suits and tamed cats bat wings. The wandering trader dresses up as the Grim Reaper, his llamas in black,
-and glowing paper bats and pumpkins hang from stair roofs. At night a witch on her broomstick flies across the
-moon, which some nights rises blood red, bats flutter past, alone or in
-flocks, now and then a glowing spirit floats near the ground, and eyes blink among the leaves until you
-come close. Now and then a
-wolf howls far away at night and crows caw by day, and the title screen gets Halloween splash texts.
+<img src="docs/media/snow-falls.webp" alt="Snow builds up a little every day from 1 December" width="100%">
 
-Fabric mod for Minecraft 26.3. Client only: works on any server, and the world itself never
-changes. Remove the mod and everything is back to vanilla.
+**Snow builds up a little every day from 1 December**
+
+<br>
+
+<img src="docs/media/before-after-home.webp" alt="Wreaths on the doors, presents for chests, lights along the fences" width="100%">
+
+**Wreaths on the doors, presents for chests, lights along the fences**
+
+<br>
+
+<img src="docs/media/before-after-neighbours.webp" alt="The wandering trader is Santa, his llamas are reindeer, and snow golems are real snowmen" width="100%">
+
+**The wandering trader is Santa, his llamas are reindeer, and snow golems are real snowmen**
+
+<br>
+
+<img src="docs/media/christmas-lights.webp" alt="Trees wrapped in blinking lights" width="100%">
+
+**Trees wrapped in blinking lights**
+
+<br>
+
+<img src="docs/media/before-after-night.webp" alt="A white village with a warmer glow at night" width="100%">
+
+**A white village with a warmer glow at night**
+
+<br>
+
+<img src="docs/media/santa-in-the-sky.webp" alt="Some nights Santa flies across the moon" width="100%">
+
+**Some nights Santa flies across the moon**
+
+<br>
+
+<img src="docs/media/northern-lights.webp" alt="Northern lights over the snow" width="100%">
+
+**Northern lights over the snow**
+
+<br>
+
+<img src="docs/media/title-halloween.png" alt="Halloween: 15 October to 5 November" width="720">
+
+<img src="docs/media/halloween-costumes.webp" alt="At Halloween every villager trade has its costume" width="100%">
+
+**At Halloween every villager trade has its costume**
+
+<br>
+
+<img src="docs/media/pets-and-coffins.webp" alt="Coffins for chests, a skeleton suit for your dog, wings for your cat" width="100%">
+
+**Coffins for chests, a skeleton suit for your dog, wings for your cat**
+
+<br>
+
+<img src="docs/media/witch-in-the-sky.webp" alt="A witch flies past the moon, and some nights the moon is red" width="100%">
+
+**A witch flies past the moon, and some nights the moon is red**
+
+<br>
+
+<img src="docs/media/halloween-night.webp" alt="Bats and glowing spirits come out after dark" width="100%">
+
+**Bats and glowing spirits come out after dark**
+
+<br>
+
+Your world dresses up by itself when the date comes: Halloween from 15 October to 5 November,
+Christmas from 1 December to 6 January. The rest of the year it is plain Minecraft. Nothing is
+added to your world, so if you remove the mod it is just as you left it.
+
+## Christmas
+- **Snow day by day:** the ground, roofs, fences, bushes and leaves turn a little whiter each day.
+  Put a roof over something and the snow under it is gone in a minute or so.
+- **Decorated trees:** here and there a whole tree wears rings of coloured lights that blink and
+  glow at night.
+- **Homes:** wreaths on doors, chests wrapped as presents, frost on the windows, lights along fences
+  and roof edges, and a warmer glow from torches and lanterns.
+- **Santa and his reindeer:** the wandering trader and his llamas, one with a glowing red nose.
+  Goats are reindeer too.
+- **Winter clothes:** a sweater for every villager trade, Santa hats, scarves for iron golems, dogs
+  and cats, bells for horses, and snow golems that look like real snowmen.
+- **Christmas food:** gingerbread cookies, Christmas puddings and yule logs.
+- **The sky:** northern lights, and some nights Santa's sleigh in front of the moon. Now and then
+  you hear sleigh bells far away.
+
+## Halloween
+- **Costumes:** wizards, pirates, mummies, werewolves and more, one for each villager trade. The
+  wandering trader is the Grim Reaper.
+- **Monsters:** some wear a pumpkin, and some zombies and skeletons have a joke knife through the
+  head. Every iron golem gets its pumpkin.
+- **Homes:** coffins for chests, wreaths of dry leaves, cobwebs on fences and trees, pumpkins with
+  different faces, and glowing paper bats and pumpkins under stair roofs.
+- **Your pets:** skeleton suits for dogs and bat wings for cats.
+- **After dark:** bats, glowing spirits, eyes that blink among the leaves, a witch crossing the moon
+  and, some nights, a blood moon. A wolf howls far away.
+
+## Good to know
+- Every part can be turned off, and you can keep Christmas or Halloween on all year.
+- Client only: works on any server, and only you see it.
+- With Distant Horizons the far-off ground and forests turn wintry too.
+- **Beta:** please report anything odd on GitHub.
+- Languages: 17, including English, Español, Deutsch, Français, Português, 日本語 and 中文.
 
 ## Settings
 
@@ -79,3 +151,18 @@ The screen has three tabs.
 ## License
 
 MIT.
+
+---
+
+<a href="https://ko-fi.com/jahelcuadrado"><img src="docs/media/link-ko-fi.png" alt="Support me on Ko-fi" width="172"></a>
+<a href="https://github.com/JahelCuadrado"><img src="docs/media/link-github.png" alt="GitHub" width="172"></a>
+<a href="https://github.com/JahelCuadrado/festive-seasons/issues"><img src="docs/media/link-report-bug.png" alt="Report a bug" width="172"></a>
+<a href="https://modrinth.com/user/Einstein"><img src="docs/media/link-more-mods.png" alt="More mods" width="172"></a>
+
+## More mods by JahelCuadrado
+
+| | |
+|:-:|:--|
+| <a href="https://modrinth.com/mod/ghast-glide"><img src="https://cdn.modrinth.com/data/vWgmebD2/7a9070ab014571a430a2fabcb903c11bb52b78e5.png" alt="Ghast Glide" width="64"></a> | **[Ghast Glide](https://modrinth.com/mod/ghast-glide)**<br>The Happy Ghast as it always should have been: smooth creative-style flight, even through blocks while you build. |
+| <a href="https://modrinth.com/mod/shulker-toolkit"><img src="https://cdn.modrinth.com/data/Ee5CCEtH/b5e8c628a39484c37c658477d9d620ee83be5187.png" alt="Shulker Toolkit" width="64"></a> | **[Shulker Toolkit](https://modrinth.com/mod/shulker-toolkit)**<br>Live out of shulker boxes: see inside them, move items in and out, craft and refill without placing them. |
+| <a href="https://modrinth.com/mod/handy-tables"><img src="https://cdn.modrinth.com/data/LMvcJYaa/b3a928a44dac22e5bc84b559b0ae18cf77edb860.png" alt="Handy Tables" width="64"></a> | **[Handy Tables](https://modrinth.com/mod/handy-tables)**<br>Open your crafting table, stonecutter, loom, anvil and more straight from your inventory. |
