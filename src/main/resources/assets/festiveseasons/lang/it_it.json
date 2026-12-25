@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "Come il mondo si addobba per Natale.",
   "config.festiveseasons.group.food": "Cibo e fiori",
   "config.festiveseasons.group.food.description": "Cibo e fiori in veste natalizia.",
-  "config.festiveseasons.group.sky": "Cielo e menu",
-  "config.festiveseasons.group.sky.description": "Ciò che attraversa il cielo di notte e la schermata del titolo.",
+  "config.festiveseasons.group.sky": "Cielo",
+  "config.festiveseasons.group.sky.description": "Ciò che attraversa il cielo di notte.",
   "config.festiveseasons.snowy_leaves": "Foglie innevate",
   "config.festiveseasons.snowy_leaves.description": "Neve sopra le foglie degli alberi all'aperto; quelle sotto un tetto restano verdi.",
   "config.festiveseasons.snow_style": "Stile della neve",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "Circa una notte su tre, la slitta di Babbo Natale e le sue renne passano davanti alla luna, guidate da un naso rosso luminoso.",
   "config.festiveseasons.sleigh_bells": "Sonagli di slitta",
   "config.festiveseasons.sleigh_bells.description": "Ogni tanto si sentono sonagli di slitta passare in lontananza.",
-  "config.festiveseasons.christmas_menu": "Menu natalizio",
-  "config.festiveseasons.christmas_menu.description": "Frasi festose e neve che cade dolcemente nella schermata del titolo.",
   "config.festiveseasons.group.creatures": "Creature",
   "config.festiveseasons.group.creatures.description": "Vestiti natalizi per golem, villici, animali, mostri e i tuoi animali domestici.",
   "config.festiveseasons.scarves": "Sciarpe",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "Ghirlande luminose di pipistrelli e zucche di carta pendono dai bordi dei tetti di scale all'aperto.",
   "config.festiveseasons.watching_eyes": "Occhi nel buio",
   "config.festiveseasons.watching_eyes.description": "Di notte occhi luminosi si aprono tra le foglie, sbattono le palpebre e ti osservano. Si chiudono se ti avvicini o illumini la zona.",
-  "config.festiveseasons.halloween_menu": "Menu di Halloween",
-  "config.festiveseasons.halloween_menu.description": "Frasi di Halloween nella schermata del titolo.",
   "config.festiveseasons.halloween_sounds": "Suoni di Halloween",
   "config.festiveseasons.halloween_sounds.description": "Di notte ogni tanto un lupo ulula in lontananza; di giorno gracchiano i corvi."
 }

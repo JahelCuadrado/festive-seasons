@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "Como o mundo se enfeita para o Natal.",
   "config.festiveseasons.group.food": "Comida e flores",
   "config.festiveseasons.group.food.description": "Comida e flores com visual natalino.",
-  "config.festiveseasons.group.sky": "Céu e menu",
-  "config.festiveseasons.group.sky.description": "O que cruza o céu à noite e a tela de título.",
+  "config.festiveseasons.group.sky": "Céu",
+  "config.festiveseasons.group.sky.description": "O que cruza o céu à noite.",
   "config.festiveseasons.snowy_leaves": "Folhas com neve",
   "config.festiveseasons.snowy_leaves.description": "Neve em cima das folhas das árvores ao ar livre; as que ficam sob um telhado continuam verdes.",
   "config.festiveseasons.snow_style": "Estilo da neve",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "Mais ou menos uma noite a cada três, o trenó do Papai Noel e suas renas passam na frente da lua, guiados por um nariz vermelho brilhante.",
   "config.festiveseasons.sleigh_bells": "Guizos de trenó",
   "config.festiveseasons.sleigh_bells.description": "De vez em quando dá para ouvir guizos de trenó passando ao longe.",
-  "config.festiveseasons.christmas_menu": "Menu de Natal",
-  "config.festiveseasons.christmas_menu.description": "Frases natalinas e neve caindo suavemente na tela de título.",
   "config.festiveseasons.group.creatures": "Criaturas",
   "config.festiveseasons.group.creatures.description": "Roupas de Natal para golens, aldeões, animais, monstros e seus bichinhos.",
   "config.festiveseasons.scarves": "Cachecóis",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "Cordões luminosos de morcegos e abóboras de papel pendem das bordas dos telhados de escadas ao ar livre.",
   "config.festiveseasons.watching_eyes": "Olhos no escuro",
   "config.festiveseasons.watching_eyes.description": "À noite, olhos brilhantes se abrem entre as folhas, piscam e observam você. Eles se fecham se você se aproxima ou ilumina o lugar.",
-  "config.festiveseasons.halloween_menu": "Menu de Halloween",
-  "config.festiveseasons.halloween_menu.description": "Frases de Halloween na tela de título.",
   "config.festiveseasons.halloween_sounds": "Sons de Halloween",
   "config.festiveseasons.halloween_sounds.description": "À noite, de vez em quando um lobo uiva ao longe; de dia, corvos grasnam."
 }

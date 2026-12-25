@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "월드가 크리스마스를 맞아 꾸며지는 방식입니다.",
   "config.festiveseasons.group.food": "음식과 꽃",
   "config.festiveseasons.group.food.description": "크리스마스 분위기의 음식과 꽃입니다.",
-  "config.festiveseasons.group.sky": "하늘과 메뉴",
-  "config.festiveseasons.group.sky.description": "밤하늘을 가로지르는 것들과 타이틀 화면입니다.",
+  "config.festiveseasons.group.sky": "하늘",
+  "config.festiveseasons.group.sky.description": "밤하늘을 가로지르는 것들입니다.",
   "config.festiveseasons.snowy_leaves": "눈 덮인 나뭇잎",
   "config.festiveseasons.snowy_leaves.description": "야외에 있는 나무의 잎 위에 눈이 쌓입니다. 지붕 아래의 잎은 초록색 그대로입니다.",
   "config.festiveseasons.snow_style": "눈 스타일",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "사흘 밤에 한 번쯤 산타의 썰매와 순록이 달 앞을 가로질러 날아갑니다. 맨 앞에서 빨간 코가 빛납니다.",
   "config.festiveseasons.sleigh_bells": "썰매 방울",
   "config.festiveseasons.sleigh_bells.description": "가끔 멀리서 썰매 방울 소리가 지나가는 것이 들립니다.",
-  "config.festiveseasons.christmas_menu": "크리스마스 메뉴",
-  "config.festiveseasons.christmas_menu.description": "타이틀 화면에 크리스마스 문구와 부드럽게 내리는 눈.",
   "config.festiveseasons.group.creatures": "생물",
   "config.festiveseasons.group.creatures.description": "골렘, 주민, 동물, 몬스터, 반려동물을 위한 크리스마스 옷입니다.",
   "config.festiveseasons.scarves": "목도리",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "야외 계단 지붕 가장자리에 빛나는 종이 박쥐와 호박 장식이 매달립니다.",
   "config.festiveseasons.watching_eyes": "어둠 속의 눈",
   "config.festiveseasons.watching_eyes.description": "밤이면 나뭇잎 사이에서 빛나는 눈이 떠지고 깜빡이며 당신을 지켜봅니다. 다가가거나 주변을 밝히면 감깁니다.",
-  "config.festiveseasons.halloween_menu": "핼러윈 메뉴",
-  "config.festiveseasons.halloween_menu.description": "타이틀 화면에 핼러윈 문구.",
   "config.festiveseasons.halloween_sounds": "핼러윈 소리",
   "config.festiveseasons.halloween_sounds.description": "밤이면 가끔 멀리서 늑대가 울부짖고, 낮에는 까마귀가 까악거립니다."
 }

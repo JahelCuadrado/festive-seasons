@@ -37,7 +37,6 @@ import org.jspecify.annotations.Nullable;
  * @param poinsettias poppies look like red poinsettias; default on
  * @param northernLights soft northern lights in the night sky of cold biomes; default on
  * @param santaSleigh Santa's sleigh crossing the moon on some nights; default on
- * @param christmasMenu festive splash texts and falling snow on the title screen; default on
  * @param tinsel swags of shiny tinsel draped around decorated trees; default off (the lights alone
  *     keep a tree uncluttered)
  * @param snowStyle how the snow on leaves looks; default snowy white leaves
@@ -58,7 +57,6 @@ import org.jspecify.annotations.Nullable;
  * @param reaperTrader Halloween: the wandering trader is the Grim Reaper; default on
  * @param paperGarlands Halloween: paper bats and pumpkins hang from stair roofs; default on
  * @param watchingEyes Halloween: glowing eyes among the leaves at night; default on
- * @param halloweenMenu Halloween: Halloween splash texts on the title screen; default on
  * @param halloweenSounds Halloween: a wolf howling far off at night, crows by day; default on
  * @param sleighBells sleigh bells far off now and then and while Santa crosses the moon; default on
  */
@@ -87,7 +85,6 @@ public record FestiveSeasonsSettings(
     @Nullable Boolean poinsettias,
     @Nullable Boolean northernLights,
     @Nullable Boolean santaSleigh,
-    @Nullable Boolean christmasMenu,
     @Nullable Boolean tinsel,
     @Nullable SnowStyle snowStyle,
     @Nullable Boolean pumpkinFaces,
@@ -105,7 +102,6 @@ public record FestiveSeasonsSettings(
     @Nullable Boolean reaperTrader,
     @Nullable Boolean paperGarlands,
     @Nullable Boolean watchingEyes,
-    @Nullable Boolean halloweenMenu,
     @Nullable Boolean halloweenSounds,
     @Nullable Boolean sleighBells) {
   public static final int CURRENT_SCHEMA_VERSION = 1;
@@ -140,10 +136,8 @@ public record FestiveSeasonsSettings(
           true,
           true,
           true,
-          true,
           false,
           SnowStyle.SNOWY_LEAVES,
-          true,
           true,
           true,
           true,
@@ -257,10 +251,6 @@ public record FestiveSeasonsSettings(
     return santaSleigh == null || santaSleigh;
   }
 
-  public boolean showsChristmasMenu() {
-    return christmasMenu == null || christmasMenu;
-  }
-
   public boolean showsTinsel() {
     return tinsel != null && tinsel;
   }
@@ -327,10 +317,6 @@ public record FestiveSeasonsSettings(
 
   public boolean showsWatchingEyes() {
     return watchingEyes == null || watchingEyes;
-  }
-
-  public boolean showsHalloweenMenu() {
-    return halloweenMenu == null || halloweenMenu;
   }
 
   public boolean playsHalloweenSounds() {

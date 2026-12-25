@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "Dünyanın Noel için nasıl süslendiği.",
   "config.festiveseasons.group.food": "Yiyecek ve çiçekler",
   "config.festiveseasons.group.food.description": "Noel görünümlü yiyecekler ve çiçekler.",
-  "config.festiveseasons.group.sky": "Gökyüzü ve menü",
-  "config.festiveseasons.group.sky.description": "Gece gökyüzünden geçenler ve başlık ekranı.",
+  "config.festiveseasons.group.sky": "Gökyüzü",
+  "config.festiveseasons.group.sky.description": "Gece gökyüzünden geçenler.",
   "config.festiveseasons.snowy_leaves": "Karlı yapraklar",
   "config.festiveseasons.snowy_leaves.description": "Açık havadaki ağaçların yapraklarının üstünde kar; çatı altındaki yapraklar yeşil kalır.",
   "config.festiveseasons.snow_style": "Kar stili",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "Yaklaşık üç geceden birinde Noel Baba'nın kızağı ve ren geyikleri, önde parlayan kırmızı bir burunla ayın önünden geçer.",
   "config.festiveseasons.sleigh_bells": "Kızak çanları",
   "config.festiveseasons.sleigh_bells.description": "Ara sıra uzaktan geçen kızak çanları duyulur.",
-  "config.festiveseasons.christmas_menu": "Noel menüsü",
-  "config.festiveseasons.christmas_menu.description": "Başlık ekranında Noel yazıları ve usulca yağan kar.",
   "config.festiveseasons.group.creatures": "Yaratıklar",
   "config.festiveseasons.group.creatures.description": "Golemler, köylüler, hayvanlar, canavarlar ve evcil hayvanların için Noel kıyafetleri.",
   "config.festiveseasons.scarves": "Atkılar",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "Açık havadaki basamak çatıların kenarlarından ışıldayan kâğıt yarasa ve balkabağı süsleri sarkar.",
   "config.festiveseasons.watching_eyes": "Karanlıktaki gözler",
   "config.festiveseasons.watching_eyes.description": "Geceleri yaprakların arasında parlayan gözler açılır, kırpılır ve seni izler. Yaklaşırsan ya da orayı aydınlatırsan kapanırlar.",
-  "config.festiveseasons.halloween_menu": "Cadılar Bayramı menüsü",
-  "config.festiveseasons.halloween_menu.description": "Başlık ekranında Cadılar Bayramı yazıları.",
   "config.festiveseasons.halloween_sounds": "Cadılar Bayramı sesleri",
   "config.festiveseasons.halloween_sounds.description": "Geceleri ara sıra uzakta bir kurt ulur; gündüzleri kargalar gaklar."
 }

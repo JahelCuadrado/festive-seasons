@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "Jak świat stroi się na święta.",
   "config.festiveseasons.group.food": "Jedzenie i kwiaty",
   "config.festiveseasons.group.food.description": "Jedzenie i kwiaty w świątecznym wydaniu.",
-  "config.festiveseasons.group.sky": "Niebo i menu",
-  "config.festiveseasons.group.sky.description": "Co przemierza nocne niebo oraz ekran tytułowy.",
+  "config.festiveseasons.group.sky": "Niebo",
+  "config.festiveseasons.group.sky.description": "Co przemierza nocne niebo.",
   "config.festiveseasons.snowy_leaves": "Ośnieżone liście",
   "config.festiveseasons.snowy_leaves.description": "Śnieg na liściach drzew pod gołym niebem; liście pod dachem pozostają zielone.",
   "config.festiveseasons.snow_style": "Styl śniegu",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "Mniej więcej co trzecią noc sanie Mikołaja i jego renifery przelatują na tle księżyca, a prowadzi je świecący czerwony nos.",
   "config.festiveseasons.sleigh_bells": "Dzwoneczki sań",
   "config.festiveseasons.sleigh_bells.description": "Od czasu do czasu słychać w oddali przejeżdżające sanie z dzwoneczkami.",
-  "config.festiveseasons.christmas_menu": "Świąteczne menu",
-  "config.festiveseasons.christmas_menu.description": "Świąteczne napisy i delikatnie padający śnieg na ekranie tytułowym.",
   "config.festiveseasons.group.creatures": "Stworzenia",
   "config.festiveseasons.group.creatures.description": "Świąteczne ubranka dla golemów, osadników, zwierząt, potworów i twoich zwierzaków.",
   "config.festiveseasons.scarves": "Szaliki",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "Świecące girlandy z papierowych nietoperzy i dyń zwisają z krawędzi dachów ze schodów na otwartym powietrzu.",
   "config.festiveseasons.watching_eyes": "Oczy w ciemności",
   "config.festiveseasons.watching_eyes.description": "Nocą wśród liści otwierają się świecące oczy, mrugają i cię obserwują. Zamykają się, gdy podejdziesz lub oświetlisz miejsce.",
-  "config.festiveseasons.halloween_menu": "Menu Halloween",
-  "config.festiveseasons.halloween_menu.description": "Napisy na Halloween na ekranie tytułowym.",
   "config.festiveseasons.halloween_sounds": "Dźwięki Halloween",
   "config.festiveseasons.halloween_sounds.description": "Nocą w oddali wyje czasem wilk, a za dnia kraczą wrony."
 }

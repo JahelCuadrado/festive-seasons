@@ -22,7 +22,6 @@ import com.einsteinmods.festiveseasons.config.FestiveSeasonsSettings;
  * @param reaperTrader the wandering trader is the Grim Reaper, his llamas wear skull masks
  * @param paperGarlands paper bats and pumpkins hang from the edges of stair roofs
  * @param watchingEyes glowing eyes open among the leaves at night
- * @param halloweenMenu Halloween splash texts on the title screen
  * @param sounds a wolf howls far off at night, crows caw by day
  */
 public record HalloweenLook(
@@ -42,12 +41,11 @@ public record HalloweenLook(
     boolean reaperTrader,
     boolean paperGarlands,
     boolean watchingEyes,
-    boolean halloweenMenu,
     boolean sounds) {
   public static final HalloweenLook OFF =
       new HalloweenLook(
           false, false, false, false, false, 0, false, false, false, false, false, false, false,
-          false, false, false, false, false);
+          false, false, false, false);
 
   static HalloweenLook of(FestiveSeasonsSettings settings) {
     return new HalloweenLook(
@@ -67,7 +65,6 @@ public record HalloweenLook(
         settings.showsReaperTrader(),
         settings.showsPaperGarlands(),
         settings.showsWatchingEyes(),
-        settings.showsHalloweenMenu(),
         settings.playsHalloweenSounds());
   }
 

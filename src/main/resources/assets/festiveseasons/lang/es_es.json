@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "Cómo se viste el mundo para la Navidad.",
   "config.festiveseasons.group.food": "Comida y flores",
   "config.festiveseasons.group.food.description": "Comida y flores con aspecto navideño.",
-  "config.festiveseasons.group.sky": "Cielo y menú",
-  "config.festiveseasons.group.sky.description": "Lo que cruza el cielo de noche y la pantalla de título.",
+  "config.festiveseasons.group.sky": "Cielo",
+  "config.festiveseasons.group.sky.description": "Lo que cruza el cielo de noche.",
   "config.festiveseasons.snowy_leaves": "Hojas nevadas",
   "config.festiveseasons.snowy_leaves.description": "Nieve sobre las hojas de los árboles al aire libre; las que están bajo techo siguen verdes.",
   "config.festiveseasons.snow_style": "Estilo de nieve",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "Más o menos una de cada tres noches, el trineo de Papá Noel y sus renos cruzan por delante de la luna, guiados por una nariz roja brillante.",
   "config.festiveseasons.sleigh_bells": "Cascabeles de trineo",
   "config.festiveseasons.sleigh_bells.description": "De vez en cuando se oyen cascabeles de trineo pasando a lo lejos.",
-  "config.festiveseasons.christmas_menu": "Menú navideño",
-  "config.festiveseasons.christmas_menu.description": "Frases navideñas y nieve cayendo suavemente en la pantalla de título.",
   "config.festiveseasons.group.creatures": "Criaturas",
   "config.festiveseasons.group.creatures.description": "Ropa navideña para gólems, aldeanos, animales, monstruos y tus mascotas.",
   "config.festiveseasons.scarves": "Bufandas",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "Guirnaldas luminosas de murciélagos y calabazas de papel cuelgan del borde de los tejados de escaleras al aire libre.",
   "config.festiveseasons.watching_eyes": "Ojos en la oscuridad",
   "config.festiveseasons.watching_eyes.description": "De noche, entre las hojas se abren ojos que brillan, parpadean y te vigilan. Se cierran si te acercas o iluminas la zona.",
-  "config.festiveseasons.halloween_menu": "Menú de Halloween",
-  "config.festiveseasons.halloween_menu.description": "Frases de Halloween en la pantalla de título.",
   "config.festiveseasons.halloween_sounds": "Sonidos de Halloween",
   "config.festiveseasons.halloween_sounds.description": "De noche, de vez en cuando aúlla un lobo a lo lejos; de día graznan los cuervos."
 }

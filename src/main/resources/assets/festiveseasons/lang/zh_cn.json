@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "世界如何为圣诞节装扮。",
   "config.festiveseasons.group.food": "食物与花",
   "config.festiveseasons.group.food.description": "换上圣诞外观的食物与花。",
-  "config.festiveseasons.group.sky": "天空与菜单",
-  "config.festiveseasons.group.sky.description": "划过夜空的景象，以及标题画面。",
+  "config.festiveseasons.group.sky": "天空",
+  "config.festiveseasons.group.sky.description": "划过夜空的景象。",
   "config.festiveseasons.snowy_leaves": "积雪树叶",
   "config.festiveseasons.snowy_leaves.description": "露天树木的树叶上覆盖积雪；屋顶下的树叶保持绿色。",
   "config.festiveseasons.snow_style": "积雪样式",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "大约每三个夜晚中有一晚，圣诞老人的雪橇和驯鹿会从月亮前飞过，由一只闪亮的红鼻子领路。",
   "config.festiveseasons.sleigh_bells": "雪橇铃声",
   "config.festiveseasons.sleigh_bells.description": "时不时能听到远处有雪橇铃声经过。",
-  "config.festiveseasons.christmas_menu": "圣诞主菜单",
-  "config.festiveseasons.christmas_menu.description": "标题画面上的节日闪烁标语和轻轻飘落的雪花。",
   "config.festiveseasons.group.creatures": "生物",
   "config.festiveseasons.group.creatures.description": "为傀儡、村民、动物、怪物和你的宠物准备的圣诞服饰。",
   "config.festiveseasons.scarves": "围巾",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "露天楼梯屋顶的边缘挂着发光的纸蝙蝠和纸南瓜。",
   "config.festiveseasons.watching_eyes": "黑暗中的眼睛",
   "config.festiveseasons.watching_eyes.description": "夜里树叶间会睁开发光的眼睛，眨着眼盯着你。靠近或照亮那里时它们就会闭上。",
-  "config.festiveseasons.halloween_menu": "万圣节主菜单",
-  "config.festiveseasons.halloween_menu.description": "标题画面上的万圣节闪烁标语。",
   "config.festiveseasons.halloween_sounds": "万圣节音效",
   "config.festiveseasons.halloween_sounds.description": "夜里远处时而传来一声狼嚎，白天则有乌鸦啼叫。"
 }

@@ -1,6 +1,5 @@
 package com.einsteinmods.festiveseasons.gametest;
 
-import com.einsteinmods.festiveseasons.client.menu.HolidaySplashes;
 import com.einsteinmods.festiveseasons.client.model.SnowSettling;
 import com.einsteinmods.festiveseasons.client.night.HalloweenNight;
 import com.einsteinmods.festiveseasons.client.sound.DistantSounds;
@@ -13,7 +12,6 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -58,7 +56,6 @@ public final class HalloweenHomesClientGameTest implements FabricClientGameTest 
         minecraft ->
             ShowcaseClientGameTest.showEveryFeature(
                 HolidayChoice.HALLOWEEN, true, SnowStyle.SNOWY_LEAVES));
-    titleScreen(context);
     context.runOnClient(HalloweenHomesClientGameTest::checkSounds);
     try (TestSingleplayerContext world = context.worldBuilder().create()) {
       TestServerContext server = world.getServer();
@@ -92,19 +89,6 @@ public final class HalloweenHomesClientGameTest implements FabricClientGameTest 
       bloodMoon(context, server);
       context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
     }
-  }
-
-  /** A new title screen, since the open one keeps the splash it picked before Halloween was set. */
-  private static void titleScreen(ClientGameTestContext context) {
-    context.runOnClient(
-        minecraft -> {
-          if (HolidaySplashes.pick() == null) {
-            throw new AssertionError("no Halloween splash on the title screen");
-          }
-          minecraft.gui.setScreen(new TitleScreen());
-        });
-    context.waitTicks(LONG_SETTLE);
-    context.takeScreenshot("home_title");
   }
 
   private static void build(TestServerContext server) {

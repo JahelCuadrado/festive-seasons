@@ -18,8 +18,6 @@
     "SheepWoolLayerMixin",
     "SkyRendererMixin",
     "SnowGolemRendererMixin",
-    "SplashManagerMixin",
-    "TitleScreenMixin",
     "VillagerModelMixin",
     "VillagerProfessionLayerMixin",
     "WanderingTraderRendererMixin"

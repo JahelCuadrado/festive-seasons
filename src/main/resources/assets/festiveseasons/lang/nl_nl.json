@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "Hoe de wereld zich voor kerst aankleedt.",
   "config.festiveseasons.group.food": "Eten en bloemen",
   "config.festiveseasons.group.food.description": "Eten en bloemen in kerststijl.",
-  "config.festiveseasons.group.sky": "Lucht en menu",
-  "config.festiveseasons.group.sky.description": "Wat er 's nachts langs de hemel trekt, en het titelscherm.",
+  "config.festiveseasons.group.sky": "Lucht",
+  "config.festiveseasons.group.sky.description": "Wat er 's nachts langs de hemel trekt.",
   "config.festiveseasons.snowy_leaves": "Besneeuwde bladeren",
   "config.festiveseasons.snowy_leaves.description": "Sneeuw op de bladeren van bomen in de open lucht; bladeren onder een dak blijven groen.",
   "config.festiveseasons.snow_style": "Sneeuwstijl",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "Ongeveer één op de drie nachten vliegen de slee van de kerstman en zijn rendieren langs de maan, met een gloeiende rode neus voorop.",
   "config.festiveseasons.sleigh_bells": "Arrenslee-belletjes",
   "config.festiveseasons.sleigh_bells.description": "Af en toe hoor je in de verte arrenslee-belletjes voorbijkomen.",
-  "config.festiveseasons.christmas_menu": "Kerstmenu",
-  "config.festiveseasons.christmas_menu.description": "Feestelijke teksten en zacht vallende sneeuw in het titelscherm.",
   "config.festiveseasons.group.creatures": "Wezens",
   "config.festiveseasons.group.creatures.description": "Kerstkleding voor golems, dorpelingen, dieren, monsters en je huisdieren.",
   "config.festiveseasons.scarves": "Sjaals",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "Lichtgevende slingers van papieren vleermuizen en pompoenen hangen aan de randen van trapdaken in de open lucht.",
   "config.festiveseasons.watching_eyes": "Ogen in het donker",
   "config.festiveseasons.watching_eyes.description": "'s Nachts gaan er gloeiende ogen open tussen de bladeren; ze knipperen en kijken naar je. Ze sluiten als je dichtbij komt of licht maakt.",
-  "config.festiveseasons.halloween_menu": "Halloweenmenu",
-  "config.festiveseasons.halloween_menu.description": "Halloweenteksten in het titelscherm.",
   "config.festiveseasons.halloween_sounds": "Halloweengeluiden",
   "config.festiveseasons.halloween_sounds.description": "'s Nachts huilt er af en toe een wolf in de verte; overdag krassen er kraaien."
 }

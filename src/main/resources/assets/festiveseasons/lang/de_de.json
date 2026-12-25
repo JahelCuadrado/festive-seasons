@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "Wie sich die Welt für Weihnachten schmückt.",
   "config.festiveseasons.group.food": "Essen und Blumen",
   "config.festiveseasons.group.food.description": "Essen und Blumen im Weihnachtslook.",
-  "config.festiveseasons.group.sky": "Himmel und Menü",
-  "config.festiveseasons.group.sky.description": "Was nachts über den Himmel zieht, und der Titelbildschirm.",
+  "config.festiveseasons.group.sky": "Himmel",
+  "config.festiveseasons.group.sky.description": "Was nachts über den Himmel zieht.",
   "config.festiveseasons.snowy_leaves": "Verschneites Laub",
   "config.festiveseasons.snowy_leaves.description": "Schnee auf dem Laub von Bäumen unter freiem Himmel; Laub unter einem Dach bleibt grün.",
   "config.festiveseasons.snow_style": "Schneestil",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "In etwa jeder dritten Nacht fliegt der Schlitten des Weihnachtsmanns mit seinen Rentieren vor dem Mond vorbei, vorneweg eine leuchtend rote Nase.",
   "config.festiveseasons.sleigh_bells": "Schlittenglocken",
   "config.festiveseasons.sleigh_bells.description": "Ab und zu hörst du in der Ferne Schlittenglocken vorbeiziehen.",
-  "config.festiveseasons.christmas_menu": "Weihnachtsmenü",
-  "config.festiveseasons.christmas_menu.description": "Festliche Sprüche und sanft fallender Schnee im Titelbildschirm.",
   "config.festiveseasons.group.creatures": "Kreaturen",
   "config.festiveseasons.group.creatures.description": "Weihnachtskleidung für Golems, Dorfbewohner, Tiere, Monster und deine Haustiere.",
   "config.festiveseasons.scarves": "Schals",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "Leuchtende Girlanden aus Papierfledermäusen und -kürbissen hängen an den Kanten von Treppendächern im Freien.",
   "config.festiveseasons.watching_eyes": "Augen im Dunkeln",
   "config.festiveseasons.watching_eyes.description": "Nachts öffnen sich leuchtende Augen im Laub, blinzeln und beobachten dich. Sie schließen sich, wenn du näher kommst oder Licht machst.",
-  "config.festiveseasons.halloween_menu": "Halloween-Menü",
-  "config.festiveseasons.halloween_menu.description": "Halloween-Sprüche im Titelbildschirm.",
   "config.festiveseasons.halloween_sounds": "Halloween-Geräusche",
   "config.festiveseasons.halloween_sounds.description": "Nachts heult ab und zu ein Wolf in der Ferne, tagsüber krächzen Krähen."
 }

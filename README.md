@@ -131,11 +131,11 @@ The screen has three tabs.
     warm light.
   - Creatures: Santa hats, Christmas sweaters, Santa and reindeer, reindeer goats, horse bells,
     Christmas snow golems, scarves, Santa hats on monsters.
-  - Christmas food, poinsettias, northern lights, Santa in the sky, sleigh bells, Christmas menu.
+  - Christmas food, poinsettias, northern lights, Santa in the sky, sleigh bells.
 - **Halloween:** spooky trees, varied pumpkin faces, cobwebs on fences, villager costumes,
   costumes on mobs and
   pets, Grim Reaper trader, coffin chests, leaf wreaths, paper garlands, blood moon, witch across the
-  moon, bats, glowing spirits, eyes in the dark, Halloween sounds, Halloween menu.
+  moon, bats, glowing spirits, eyes in the dark, Halloween sounds.
 
 ## Requirements
 

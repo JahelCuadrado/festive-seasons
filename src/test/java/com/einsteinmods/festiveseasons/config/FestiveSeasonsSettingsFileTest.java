@@ -15,7 +15,9 @@ import org.junit.jupiter.api.io.TempDir;
 class FestiveSeasonsSettingsFileTest {
   @TempDir Path folder;
 
-  /** Files written before tree stars, presents and bows were removed still hold their keys. */
+  /**
+   * Files written before tree stars, presents, bows and menus were removed still hold their keys.
+   */
   @Test
   void fileWithRemovedSettingsStillLoadsItsOtherValues() throws IOException {
     Path path = folder.resolve(FestiveSeasonsSettings.FILE_NAME);
@@ -28,7 +30,9 @@ class FestiveSeasonsSettingsFileTest {
           "treePresents": true,
           "garlands": false,
           "bows": false,
-          "musicBox": false
+          "musicBox": false,
+          "christmasMenu": true,
+          "halloweenMenu": false
         }
         """,
         StandardCharsets.UTF_8);

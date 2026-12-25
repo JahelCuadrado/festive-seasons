@@ -93,7 +93,6 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
   private final TickBoxControl poinsettias;
   private final TickBoxControl northernLights;
   private final TickBoxControl santaSleigh;
-  private final TickBoxControl christmasMenu;
   private final TickBoxControl snowGolems;
   private final TickBoxControl santaHats;
   private final TickBoxControl santaTrader;
@@ -117,7 +116,6 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
   private final TickBoxControl reaperTrader;
   private final TickBoxControl paperGarlands;
   private final TickBoxControl watchingEyes;
-  private final TickBoxControl halloweenMenu;
   private final TickBoxControl halloweenSounds;
   private final TickBoxControl sleighBells;
   private final List<OptionControl<?>> controls = new ArrayList<>();
@@ -171,7 +169,6 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
     poinsettias = tickBox("poinsettias", settings.showsPoinsettias(), true);
     northernLights = tickBox("northern_lights", settings.showsNorthernLights(), true);
     santaSleigh = tickBox("santa_sleigh", settings.showsSantaSleigh(), true);
-    christmasMenu = tickBox("christmas_menu", settings.showsChristmasMenu(), true);
     scarves = tickBox("scarves", settings.showsScarves(), true);
     snowGolems = tickBox("snow_golems", settings.showsSnowGolems(), true);
     santaHats = tickBox("santa_hats", settings.showsSantaHats(), true);
@@ -195,7 +192,6 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
     reaperTrader = tickBox("reaper_trader", settings.showsReaperTrader(), true);
     paperGarlands = tickBox("paper_garlands", settings.showsPaperGarlands(), true);
     watchingEyes = tickBox("watching_eyes", settings.showsWatchingEyes(), true);
-    halloweenMenu = tickBox("halloween_menu", settings.showsHalloweenMenu(), true);
     halloweenSounds = tickBox("halloween_sounds", settings.playsHalloweenSounds(), true);
     sleighBells = tickBox("sleigh_bells", settings.playsSleighBells(), true);
 
@@ -226,7 +222,7 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
         scarves,
         monsterHats);
     addGroup(christmas, "food", christmasFood, poinsettias);
-    addGroup(christmas, "sky", northernLights, santaSleigh, sleighBells, christmasMenu);
+    addGroup(christmas, "sky", northernLights, santaSleigh, sleighBells);
     SettingsList halloween = new SettingsList(minecraft, description::show);
     addGroup(
         halloween,
@@ -249,8 +245,7 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
         batFlocks,
         nightSpirits,
         watchingEyes,
-        halloweenSounds,
-        halloweenMenu);
+        halloweenSounds);
     tabs =
         List.of(
             new SettingsTab("general", general, season),
@@ -457,7 +452,6 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
         poinsettias.get(),
         northernLights.get(),
         santaSleigh.get(),
-        christmasMenu.get(),
         tinsel.get(),
         snowStyle.get(),
         pumpkinFaces.get(),
@@ -475,7 +469,6 @@ public final class FestiveSeasonsSettingsScreen extends Screen {
         reaperTrader.get(),
         paperGarlands.get(),
         watchingEyes.get(),
-        halloweenMenu.get(),
         halloweenSounds.get(),
         sleighBells.get());
   }

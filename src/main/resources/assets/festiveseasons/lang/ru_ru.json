@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "Как мир наряжается к Рождеству.",
   "config.festiveseasons.group.food": "Еда и цветы",
   "config.festiveseasons.group.food.description": "Еда и цветы в рождественском виде.",
-  "config.festiveseasons.group.sky": "Небо и меню",
-  "config.festiveseasons.group.sky.description": "Что пролетает по ночному небу, и главный экран.",
+  "config.festiveseasons.group.sky": "Небо",
+  "config.festiveseasons.group.sky.description": "Что пролетает по ночному небу.",
   "config.festiveseasons.snowy_leaves": "Заснеженная листва",
   "config.festiveseasons.snowy_leaves.description": "Снег на листве деревьев под открытым небом; листва под крышей остаётся зелёной.",
   "config.festiveseasons.snow_style": "Вид снега",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "Примерно раз в три ночи сани Санты с оленями пролетают на фоне луны, а впереди светится красный нос.",
   "config.festiveseasons.sleigh_bells": "Бубенцы саней",
   "config.festiveseasons.sleigh_bells.description": "Время от времени вдали слышно, как проезжают сани с бубенцами.",
-  "config.festiveseasons.christmas_menu": "Рождественское меню",
-  "config.festiveseasons.christmas_menu.description": "Праздничные надписи и тихо падающий снег на титульном экране.",
   "config.festiveseasons.group.creatures": "Существа",
   "config.festiveseasons.group.creatures.description": "Праздничная одежда для големов, жителей, животных, монстров и ваших питомцев.",
   "config.festiveseasons.scarves": "Шарфы",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "Светящиеся гирлянды из бумажных летучих мышей и тыкв висят по краям крыш из ступеней под открытым небом.",
   "config.festiveseasons.watching_eyes": "Глаза в темноте",
   "config.festiveseasons.watching_eyes.description": "Ночью среди листвы открываются светящиеся глаза, моргают и следят за вами. Они закрываются, если подойти или осветить место.",
-  "config.festiveseasons.halloween_menu": "Меню на Хэллоуин",
-  "config.festiveseasons.halloween_menu.description": "Надписи к Хэллоуину на титульном экране.",
   "config.festiveseasons.halloween_sounds": "Звуки Хэллоуина",
   "config.festiveseasons.halloween_sounds.description": "Ночью вдали иногда воет волк, а днём каркают вороны."
 }

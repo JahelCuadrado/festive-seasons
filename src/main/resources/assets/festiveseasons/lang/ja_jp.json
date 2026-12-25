@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "ワールドのクリスマスの飾り付け。",
   "config.festiveseasons.group.food": "食べ物と花",
   "config.festiveseasons.group.food.description": "クリスマス仕様の食べ物と花。",
-  "config.festiveseasons.group.sky": "空とメニュー",
-  "config.festiveseasons.group.sky.description": "夜空を横切るものと、タイトル画面。",
+  "config.festiveseasons.group.sky": "空",
+  "config.festiveseasons.group.sky.description": "夜空を横切るもの。",
   "config.festiveseasons.snowy_leaves": "雪の積もった葉",
   "config.festiveseasons.snowy_leaves.description": "屋外の木の葉の上に雪が積もります。屋根の下の葉は緑のままです。",
   "config.festiveseasons.snow_style": "雪のスタイル",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "3晩に1晩ほど、サンタのそりとトナカイが月の前を横切ります。先頭では赤い鼻が光っています。",
   "config.festiveseasons.sleigh_bells": "そりの鈴",
   "config.festiveseasons.sleigh_bells.description": "ときどき、遠くを通り過ぎるそりの鈴の音が聞こえます。",
-  "config.festiveseasons.christmas_menu": "クリスマスのメニュー",
-  "config.festiveseasons.christmas_menu.description": "タイトル画面にクリスマスのスプラッシュテキストと、静かに降る雪。",
   "config.festiveseasons.group.creatures": "生き物",
   "config.festiveseasons.group.creatures.description": "ゴーレム、村人、動物、モンスター、ペットのためのクリスマスの衣装。",
   "config.festiveseasons.scarves": "マフラー",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "屋外の階段屋根の縁に、光る紙のコウモリとカボチャの飾りがつるされます。",
   "config.festiveseasons.watching_eyes": "暗闇の目",
   "config.festiveseasons.watching_eyes.description": "夜になると葉の間で光る目が開き、まばたきしながらこちらを見つめます。近づいたり明るくしたりすると閉じます。",
-  "config.festiveseasons.halloween_menu": "ハロウィンのメニュー",
-  "config.festiveseasons.halloween_menu.description": "タイトル画面にハロウィンのスプラッシュテキスト。",
   "config.festiveseasons.halloween_sounds": "ハロウィンの音",
   "config.festiveseasons.halloween_sounds.description": "夜にはときどき遠くでオオカミが遠吠えし、昼にはカラスが鳴きます。"
 }

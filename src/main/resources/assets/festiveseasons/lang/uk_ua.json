@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "Як світ прикрашається до Різдва.",
   "config.festiveseasons.group.food": "Їжа та квіти",
   "config.festiveseasons.group.food.description": "Їжа та квіти в різдвяному вигляді.",
-  "config.festiveseasons.group.sky": "Небо та меню",
-  "config.festiveseasons.group.sky.description": "Що пролітає нічним небом, і головний екран.",
+  "config.festiveseasons.group.sky": "Небо",
+  "config.festiveseasons.group.sky.description": "Що пролітає нічним небом.",
   "config.festiveseasons.snowy_leaves": "Засніжене листя",
   "config.festiveseasons.snowy_leaves.description": "Сніг на листі дерев просто неба; листя під дахом лишається зеленим.",
   "config.festiveseasons.snow_style": "Вигляд снігу",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "Приблизно раз на три ночі сани Санти з оленями пролітають на тлі місяця, а попереду світиться червоний ніс.",
   "config.festiveseasons.sleigh_bells": "Дзвіночки саней",
   "config.festiveseasons.sleigh_bells.description": "Час від часу вдалині чути, як проїжджають сани з дзвіночками.",
-  "config.festiveseasons.christmas_menu": "Різдвяне меню",
-  "config.festiveseasons.christmas_menu.description": "Святкові написи й тихий сніг на титульному екрані.",
   "config.festiveseasons.group.creatures": "Істоти",
   "config.festiveseasons.group.creatures.description": "Святковий одяг для големів, селян, тварин, монстрів і ваших улюбленців.",
   "config.festiveseasons.scarves": "Шарфи",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "Сяйливі гірлянди з паперових кажанів і гарбузів висять по краях дахів зі сходів просто неба.",
   "config.festiveseasons.watching_eyes": "Очі в темряві",
   "config.festiveseasons.watching_eyes.description": "Уночі серед листя розплющуються сяйливі очі, кліпають і стежать за вами. Вони заплющуються, якщо підійти або освітити місце.",
-  "config.festiveseasons.halloween_menu": "Меню на Гелловін",
-  "config.festiveseasons.halloween_menu.description": "Написи до Гелловіну на титульному екрані.",
   "config.festiveseasons.halloween_sounds": "Звуки Гелловіну",
   "config.festiveseasons.halloween_sounds.description": "Уночі вдалині часом виє вовк, а вдень каркають ворони."
 }

@@ -34,8 +34,8 @@
   "config.festiveseasons.group.homes.description": "Comment le monde se pare pour Noël.",
   "config.festiveseasons.group.food": "Nourriture et fleurs",
   "config.festiveseasons.group.food.description": "Nourriture et fleurs aux couleurs de Noël.",
-  "config.festiveseasons.group.sky": "Ciel et menu",
-  "config.festiveseasons.group.sky.description": "Ce qui traverse le ciel la nuit, et l'écran titre.",
+  "config.festiveseasons.group.sky": "Ciel",
+  "config.festiveseasons.group.sky.description": "Ce qui traverse le ciel la nuit.",
   "config.festiveseasons.snowy_leaves": "Feuillage enneigé",
   "config.festiveseasons.snowy_leaves.description": "De la neige sur le feuillage des arbres en plein air ; sous un toit, il reste vert.",
   "config.festiveseasons.snow_style": "Style de neige",
@@ -73,8 +73,6 @@
   "config.festiveseasons.santa_sleigh.description": "Environ une nuit sur trois, le traîneau du père Noël et ses rennes passent devant la lune, guidés par un nez rouge lumineux.",
   "config.festiveseasons.sleigh_bells": "Grelots de traîneau",
   "config.festiveseasons.sleigh_bells.description": "De temps en temps, on entend des grelots de traîneau passer au loin.",
-  "config.festiveseasons.christmas_menu": "Menu de Noël",
-  "config.festiveseasons.christmas_menu.description": "Des messages festifs et de la neige qui tombe doucement sur l'écran titre.",
   "config.festiveseasons.group.creatures": "Créatures",
   "config.festiveseasons.group.creatures.description": "Des habits de Noël pour les golems, les villageois, les animaux, les monstres et tes animaux de compagnie.",
   "config.festiveseasons.scarves": "Écharpes",
@@ -127,8 +125,6 @@
   "config.festiveseasons.paper_garlands.description": "Des guirlandes lumineuses de chauves-souris et de citrouilles en papier pendent au bord des toits en escaliers à l'air libre.",
   "config.festiveseasons.watching_eyes": "Yeux dans le noir",
   "config.festiveseasons.watching_eyes.description": "La nuit, des yeux brillants s'ouvrent parmi les feuilles, clignent et vous observent. Ils se ferment si vous approchez ou éclairez les lieux.",
-  "config.festiveseasons.halloween_menu": "Menu d'Halloween",
-  "config.festiveseasons.halloween_menu.description": "Des messages d'Halloween sur l'écran titre.",
   "config.festiveseasons.halloween_sounds": "Sons d'Halloween",
   "config.festiveseasons.halloween_sounds.description": "La nuit, un loup hurle parfois au loin ; le jour, des corbeaux croassent."
 }

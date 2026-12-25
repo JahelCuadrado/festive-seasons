@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (beta) — 2026-12-25
+
+- The title screen is Minecraft's own again: no falling snow and no holiday splash texts.
+
 ## 0.1.0 (beta) — 2026-12-23
 
 - From 1 December snow settles little by little on everything out in the open (ground, rooftops,

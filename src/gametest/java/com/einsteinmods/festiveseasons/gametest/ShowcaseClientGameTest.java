@@ -30,10 +30,9 @@ import net.minecraft.world.phys.AABB;
  * sheep, villagers and creepers in sweaters, hatted zombies and skeletons, and horses, a donkey and
  * a mule with bells, and (x 92-103) Christmas food and poinsettias (placed, potted, in item frames
  * and held by an iron golem); shot by day and by night plus close-ups, then the northern lights in
- * a snowy patch at x 112-127, after a first shot of the Christmas title screen (vanilla panorama,
- * falling snow, festive splash), Santa's sleigh crossing a full moon, and a roofed hut at x
- * -32..-24 with the same stairs, fence, slab and leaves inside and outside (snow only outside); the
- * trees are shot in both snow styles. Saved in {@code build/run/clientGameTest/screenshots}.
+ * a snowy patch at x 112-127, Santa's sleigh crossing a full moon, and a roofed hut at x -32..-24
+ * with the same stairs, fence, slab and leaves inside and outside (snow only outside); the trees
+ * are shot in both snow styles. Saved in {@code build/run/clientGameTest/screenshots}.
  */
 public final class ShowcaseClientGameTest implements FabricClientGameTest {
   private static final int IMAGE_WIDTH = 1280;
@@ -61,7 +60,6 @@ public final class ShowcaseClientGameTest implements FabricClientGameTest {
   private static final int PARADE_GROUP = 4;
 
   private static final AABB PANTRY = new AABB(90, -64, -2, 106, -50, 8);
-  private static final int TITLE_FADE_TICKS = 60;
   private static final int SCREEN_SETTLE_TICKS = 10;
 
   /** Mouse wheel notches down: far more than the settings list needs to reach its end. */
@@ -92,9 +90,6 @@ public final class ShowcaseClientGameTest implements FabricClientGameTest {
         minecraft -> minecraft.options.renderDistance().set(SHOWCASE_RENDER_DISTANCE));
     context.runOnClient(
         minecraft -> showEveryFeature(HolidayChoice.CHRISTMAS, true, SnowStyle.CAP));
-    // Christmas menu: festive splash and falling snow over vanilla's panorama (it fades in).
-    context.waitTicks(TITLE_FADE_TICKS);
-    context.takeScreenshot("title_screen");
     settingsScreenShots(context);
     try (TestSingleplayerContext world = context.worldBuilder().create()) {
       TestServerContext server = world.getServer();
@@ -350,7 +345,6 @@ public final class ShowcaseClientGameTest implements FabricClientGameTest {
             defaults.poinsettias(),
             defaults.northernLights(),
             defaults.santaSleigh(),
-            defaults.christmasMenu(),
             defaults.tinsel(),
             snowStyle,
             defaults.pumpkinFaces(),
@@ -368,7 +362,6 @@ public final class ShowcaseClientGameTest implements FabricClientGameTest {
             defaults.reaperTrader(),
             defaults.paperGarlands(),
             defaults.watchingEyes(),
-            defaults.halloweenMenu(),
             defaults.halloweenSounds(),
             defaults.sleighBells()));
   }
