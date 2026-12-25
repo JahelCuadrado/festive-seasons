@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.CatRenderState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 
 /**
@@ -49,7 +50,7 @@ final class CatScarfLayer extends RenderLayer<CatRenderState, AbstractFelineMode
         submitNodeCollector,
         lightCoords,
         state,
-        collar.getTextureDiffuseColor(),
+        CommonColors.TEXTURE_TINT_COLORS.pick(collar),
         ScarfLayers.ORDER);
   }
 }

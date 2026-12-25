@@ -2,6 +2,7 @@ package com.einsteinmods.festiveseasons.client.sky;
 
 import com.einsteinmods.festiveseasons.FestiveSeasons;
 import com.einsteinmods.festiveseasons.client.FestiveSeasonsState;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -13,7 +14,6 @@ import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BindGroupLayouts;
@@ -150,7 +150,7 @@ public final class NorthernLights {
     RenderSystem.AutoStorageIndexBuffer quadIndices =
         RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
     renderPass.pushDebugGroup(DEBUG_LABEL);
-    renderPass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE));
+    renderPass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE, renderPass.activeSubpass()));
     RenderSystem.bindDefaultUniforms(renderPass);
     renderPass.setUniform("DynamicTransforms", transforms);
     renderPass.setVertexBuffer(0, vertices);

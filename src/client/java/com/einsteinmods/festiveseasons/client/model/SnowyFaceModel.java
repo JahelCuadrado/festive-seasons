@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.AbstractCauldronBlock;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BrittleIceBlock;
 import net.minecraft.world.level.block.BrushableBlock;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.CopperBulbBlock;
@@ -121,9 +122,10 @@ final class SnowyFaceModel extends WrapperBlockStateModel {
 
   /**
    * Blocks whose top tells the player something (power, light, charge, moisture, a sticky piston's
-   * slime, sand worth brushing) or glows: they stay bare, or the snow would hide it (user,
-   * 2026-12-22). Lecterns too: their only flat top is the foot, below the bare desk. By class,
-   * never by tag: models are baked before any world binds the tags, so rails turned white.
+   * slime, sand worth brushing, ice about to break) or glows: they stay bare, or the snow would
+   * hide it (user, 2026-12-22). Lecterns too: their only flat top is the foot, below the bare desk.
+   * By class, never by tag: models are baked before any world binds the tags, so rails turned
+   * white.
    */
   static boolean staysBare(BlockState state) {
     Block block = state.getBlock();
@@ -138,6 +140,7 @@ final class SnowyFaceModel extends WrapperBlockStateModel {
         || block instanceof SculkShriekerBlock
         || block instanceof BrushableBlock
         || block instanceof LecternBlock
+        || block instanceof BrittleIceBlock
         || isStickyPistonUp(state)
         || block instanceof FarmlandBlock
         || GLOWING.contains(block);

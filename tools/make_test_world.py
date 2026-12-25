@@ -17,7 +17,7 @@ import pathlib
 import sys
 
 NAMESPACE = "fiestas"
-DATA_PACK_FORMAT = 121  # Minecraft 26.3 (version.json pack_version.data_major)
+DATA_PACK_FORMAT = 129  # Minecraft 26.4 (version.json pack_version.data_major)
 
 SHOWCASE_GROUND = -60
 GROUND = 80  # standing level in the real world; the grass floor is one block lower
@@ -538,14 +538,18 @@ TOUR = [
 # What the player has not seen yet, shown first when the world opens: the same shape as TOUR plus a
 # short name. Rewrite it for every round of changes.
 NEWS = [
-    (12, 24, "novedades", "techo", "La hierba, los helechos y los arbustos vuelven a ser blancos "
-     "del todo.", "Hierba blanca"),
-    (10, 31, "halloween", "mascotas", "Los perros llevan el traje de esqueleto. Míralos de pie y "
-     "sentados.", "Perros esqueleto"),
-    (12, 24, "novedades", "vallas", "Pon torres de 3, 4 y 5 cristales sobre la hierba nevada: el suelo "
-     "de debajo sigue blanco.", "Torres de cristal"),
-    (12, 24, "novedades", "techo", "Pon el techo: la nieve de debajo aguanta y se va entre 1 minuto y 1 "
-     "minuto y medio después. Al quitarlo, vuelve igual de despacio.", "Techo sobre la nieve"),
+    (12, 24, "navidad", "aurora", "La aurora se mueve despacio, sin cortes ni parpadeos.", "Aurora"),
+    (12, 24, "navidad", "santa", "En 3 segundos el trineo cruza la luna, con la nariz roja delante.",
+     "Trineo"),
+    (10, 31, "halloween", "luna", "La luna es roja y su brillo también.", "Luna de sangre"),
+    (10, 31, "halloween", "bruja", "En 3 segundos la bruja cruza la luna.", "Bruja"),
+    (12, 24, "navidad", "puertas", "Coronas en las puertas, cofres como regalos y bufandas en el gólem, el "
+     "lobo y el gato.", "Puertas, cofres y bufandas"),
+    (12, 24, "navidad", "animales", "Jerséis en ovejas y creepers, cabras con cuernos y caballos con "
+     "cascabeles.", "Animales"),
+    (12, 24, "novedades", "vallas", "Nieve y luces en las vallas; abre y cierra la puerta.", "Vallas"),
+    (10, 31, "halloween", "disfraces", "Un disfraz por profesión, sin texturas rosas y negras.",
+     "Disfraces"),
 ]
 
 

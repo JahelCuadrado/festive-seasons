@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.1.1 (beta) — 2026-12-25
+## 0.1.1+26.4 (beta) — 2026-12-25
 
+- Festive Seasons for Minecraft 26.4, with everything the 26.3 version has in your worlds.
 - The title screen is Minecraft's own again: no falling snow and no holiday splash texts.
+- Snow leaves brittle ice uncovered, so you can still see it before you step on it.
 
 ## 0.1.0 (beta) — 2026-12-23
 

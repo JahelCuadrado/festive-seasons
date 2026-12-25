@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.CreeperRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.util.Mth;
 
 /**
  * A green and red knitted sweater on creepers: the creeper model drawn again with a texture that
@@ -63,6 +62,6 @@ final class CreeperSweaterLayer extends RenderLayer<CreeperRenderState, CreeperM
   private static float whiteFlash(float swelling) {
     return (int) (swelling * FLASH_STEPS) % 2 == 0
         ? 0.0F
-        : Mth.clamp(swelling, FLASH_MIN, FLASH_MAX);
+        : Math.clamp(swelling, FLASH_MIN, FLASH_MAX);
   }
 }

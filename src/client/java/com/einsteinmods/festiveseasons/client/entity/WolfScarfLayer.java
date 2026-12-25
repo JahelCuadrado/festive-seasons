@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.WolfRenderState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 
 /**
@@ -41,7 +42,7 @@ final class WolfScarfLayer extends RenderLayer<WolfRenderState, WolfModel> {
         submitNodeCollector,
         lightCoords,
         state,
-        collar.getTextureDiffuseColor(),
+        CommonColors.TEXTURE_TINT_COLORS.pick(collar),
         ScarfLayers.ORDER);
   }
 }

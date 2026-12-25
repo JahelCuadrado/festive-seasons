@@ -6,7 +6,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 /**
  * Whole-number row in the style of YACL's slider controller: shows the value, and while hovered or
@@ -103,7 +102,7 @@ final class IntSliderControl extends OptionControl<Integer> {
   @Override
   public boolean keyPressed(KeyEvent event) {
     if (event.isLeft() || event.isRight()) {
-      setByPlayer(Mth.clamp(get() + (event.isLeft() ? -1 : 1), min, max));
+      setByPlayer(Math.clamp(get() + (event.isLeft() ? -1 : 1), min, max));
       return true;
     }
     return false;
@@ -111,7 +110,7 @@ final class IntSliderControl extends OptionControl<Integer> {
 
   /** Only while it can be used: a disabled row just shows its value. */
   private boolean showsTrack() {
-    return active && (isHoveredOrFocused() || dragging);
+    return active && (isHighlighted() || dragging);
   }
 
   private int trackWidth() {
@@ -135,7 +134,7 @@ final class IntSliderControl extends OptionControl<Integer> {
   }
 
   private void setFromMouse(double mouseX) {
-    double ratio = Mth.clamp((mouseX - trackLeft()) / (trackRight() - trackLeft()), 0.0, 1.0);
+    double ratio = Math.clamp((mouseX - trackLeft()) / (trackRight() - trackLeft()), 0.0, 1.0);
     setByPlayer((int) Math.round(min + ratio * (max - min)));
   }
 }

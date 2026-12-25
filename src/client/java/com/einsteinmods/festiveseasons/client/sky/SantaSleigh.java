@@ -4,6 +4,7 @@ import com.einsteinmods.festiveseasons.FestiveSeasons;
 import com.einsteinmods.festiveseasons.client.FestiveLook;
 import com.einsteinmods.festiveseasons.client.FestiveSeasonsState;
 import com.einsteinmods.festiveseasons.core.SantaFlight;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -15,13 +16,12 @@ import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -112,7 +112,7 @@ public final class SantaSleigh {
   private static int ticksIntoFlight = SantaFlight.NOT_FLYING;
   private static boolean clockRunning;
   private static @Nullable GpuBuffer mesh;
-  private static @Nullable AbstractTexture texture;
+  private static @Nullable TextureHandle texture;
 
   private SantaSleigh() {}
 
@@ -153,7 +153,7 @@ public final class SantaSleigh {
    */
   public static void render(RenderPass renderPass, float moonAngle, float rainBrightness) {
     int ticks = ticksIntoFlight;
-    AbstractTexture sprite = texture;
+    TextureHandle sprite = texture;
     if (ticks < 0 || sprite == null) {
       return;
     }
@@ -186,10 +186,10 @@ public final class SantaSleigh {
     RenderSystem.AutoStorageIndexBuffer quadIndices =
         RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
     renderPass.pushDebugGroup(DEBUG_LABEL);
-    renderPass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE));
+    renderPass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE, renderPass.activeSubpass()));
     RenderSystem.bindDefaultUniforms(renderPass);
     renderPass.setUniform("DynamicTransforms", transforms);
-    renderPass.setUniform("Sampler0", sprite.getTextureView(), sprite.getSampler());
+    renderPass.setUniform("Sampler0", sprite.textureView(), sprite.sampler());
     renderPass.setVertexBuffer(0, vertices.slice());
     renderPass.setIndexBuffer(quadIndices.getBuffer(INDICES_PER_QUAD), quadIndices.type());
     renderPass.drawIndexed(

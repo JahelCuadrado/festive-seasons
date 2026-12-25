@@ -139,7 +139,7 @@ The screen has three tabs.
 
 ## Requirements
 
-- Minecraft 26.3, Fabric Loader 0.19.5 or newer, Fabric API.
+- Minecraft 26.3 or 26.4 (each has its own download), Fabric Loader 0.19.5 or newer (0.20.1 for 26.4), Fabric API.
 - Mod Menu and Distant Horizons are optional.
 
 ## Credits

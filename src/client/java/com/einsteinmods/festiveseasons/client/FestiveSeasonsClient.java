@@ -19,10 +19,11 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
-import net.fabricmc.fabric.api.client.rendering.v1.SpriteSourceRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 
 /**
  * Client entrypoint: settings, model wrappers, scarf layers, far-off sounds, northern lights,
@@ -49,7 +50,10 @@ public final class FestiveSeasonsClient implements ClientModInitializer {
   @Override
   public void onInitializeClient() {
     FestiveSeasonsState.load(FabricLoader.getInstance().getConfigDir());
-    SpriteSourceRegistry.register(SnowySpriteSource.TYPE, SnowySpriteSource.CODEC);
+    Registry.register(
+        BuiltInClientRegistries.SPRITE_SOURCE_TYPE,
+        SnowySpriteSource.TYPE,
+        SnowySpriteSource.CODEC);
     ModelLoadingPlugin.register(new FestiveModels());
     if (FabricLoader.getInstance().isModLoaded(DISTANT_HORIZONS)) {
       DistantSnow.register();
